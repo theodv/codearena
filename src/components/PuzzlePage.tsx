@@ -12,6 +12,7 @@ import {
   type AttemptRecord,
 } from "../game/progress";
 import { AttemptHistory } from "./AttemptHistory";
+import { PatternGlyph, GameIcon } from "./ArcadeArt";
 import { TestValue } from "./TestValue";
 import { Editor } from "./Editor";
 import { RepairMeter } from "./RepairMeter";
@@ -238,6 +239,7 @@ export function PuzzlePage({
       {celebrate && (
         <SolveCelebration
           title={puzzle.title}
+          mode={puzzle.mode}
           points={score(failedAttempts, hint)}
           attempts={attempts}
           onNext={onNext}
@@ -253,11 +255,23 @@ export function PuzzlePage({
         </span>
       </div>
       <section className="brief">
-        <div className="flex items-center gap-3">
-          <span className="badge">
-            {puzzle.mode === "repair" ? "REPAIR" : "BREAK IT"}
-          </span>
-          <span className="muted small">LEVEL {puzzle.difficulty} / 3</span>
+        <div className="puzzle-level-banner">
+          <PatternGlyph pattern={puzzle.pattern} />
+          <div>
+            <p className="eyebrow">
+              {solved
+                ? "POSITION SOLVED"
+                : puzzle.mode === "break"
+                  ? "FIND THE COUNTEREXAMPLE"
+                  : "FIND THE WINNING MOVE"}
+            </p>
+            <div className="flex items-center gap-3">
+              <span className="badge">
+                {puzzle.mode === "repair" ? "REPAIR" : "BREAK IT"}
+              </span>
+              <span className="muted small">LEVEL {puzzle.difficulty} / 3</span>
+            </div>
+          </div>
         </div>
         <h1>{puzzle.title}</h1>
         <p>{puzzle.description}</p>
@@ -268,7 +282,7 @@ export function PuzzlePage({
             target="_blank"
             rel="noopener noreferrer"
           >
-            {puzzle.sourceProblem.title} · Original statement ↗
+            {puzzle.sourceProblem.title} · Original statement
           </a>
         )}
         <div className="puzzle-example">
@@ -397,6 +411,7 @@ export function PuzzlePage({
                   : "Test input"
             }
           >
+            <GameIcon name={solved ? "trophy" : "play"} />
             {busy
               ? status === "loading"
                 ? "Loading Python…"
@@ -436,9 +451,7 @@ export function PuzzlePage({
         {!results.length ? (
           <div className="empty-results">
             <span>⌁</span>
-            <h3>
-              {solved ? "Challenge complete." : "One small bug. Your move."}
-            </h3>
+            <h3>{solved ? "Challenge complete." : "Your move."}</h3>
             <p>
               {solved
                 ? "Your saved result is below."
@@ -505,7 +518,7 @@ export function PuzzlePage({
                 }
               }}
             >
-              {copied ? "Copied ✓" : "Copy result ↗"}
+              {copied ? "Copied ✓" : "Copy result"}
             </button>
           </div>
         </div>

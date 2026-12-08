@@ -1,3 +1,4 @@
+import { PatternGlyph, GameIcon } from "./ArcadeArt";
 import { useState } from "react";
 import {
   catalog,
@@ -22,16 +23,21 @@ export function StudyLibrary({
   return (
     <main className="study-library" id="library" hidden={hidden}>
       <div className="library-intro">
-        <p className="eyebrow">THE REPAIR COLLECTION</p>
-        <h1>
-          Names you know.
-          <br />
-          <em>Patterns to master.</em>
-        </h1>
-        <p>
-          110 playable repair challenges from Grind 75 and NeetCode’s Blind 75.
-          Original Python, tests, and hints for every problem.
-        </p>
+        <div className="library-title-row">
+          <div>
+            <p className="eyebrow">110 POSITIONS. ONE CLEAR OBJECTIVE.</p>
+            <h1>
+              A good puzzle.
+              <br />
+              <em>Then another.</em>
+            </h1>
+            <p>Choose a pattern, repair the logic, turn the board green.</p>
+          </div>
+          <div className="library-emblem" aria-hidden="true">
+            <PatternGlyph pattern="sliding window" />
+            <span>FIND YOUR NEXT MOVE</span>
+          </div>
+        </div>
         <div className="library-source-links">
           {catalog.sources.map((s) => (
             <a
@@ -96,12 +102,13 @@ export function StudyLibrary({
         <span role="status">
           {problems.length} {problems.length === 1 ? "problem" : "problems"}
         </span>
-        <span>Original summaries · Official problem links</span>
+        <span>Make it work. Make it all green.</span>
       </div>
       <ul className="study-list">
-        {problems.map((p) => (
-          <li key={p.id} className="study-problem">
+        {problems.map((p, i) => (
+          <li key={p.id} className={`study-problem card-tone-${i % 4}`}>
             <div className="study-problem-heading">
+              <PatternGlyph pattern={p.pattern} />
               <div>
                 <span className="study-pattern">{p.pattern}</span>
                 <h2>
@@ -134,9 +141,13 @@ export function StudyLibrary({
                   onClick={() => onPlay(`study-${p.id}`)}
                   aria-label={`Play ${p.title}`}
                 >
-                  {bestScores[`study-${p.id}`]
-                    ? `✓ ${bestScores[`study-${p.id}`]} pts · Review`
-                    : "Play Repair ↗"}
+                  {bestScores[`study-${p.id}`] ? (
+                    `✓ ${bestScores[`study-${p.id}`]} pts · Review`
+                  ) : (
+                    <>
+                      <GameIcon name="play" /> Play Repair
+                    </>
+                  )}
                 </button>
                 <a
                   href={p.problemUrl}
@@ -163,8 +174,8 @@ export function StudyLibrary({
       </ul>
       {!problems.length && (
         <div className="library-empty">
-          <h2>No matches on this shelf.</h2>
-          <p>Try a different search or pattern.</p>
+          <h2>No positions found.</h2>
+          <p>Try a different name or pattern.</p>
           <button
             className="primary"
             onClick={() => {

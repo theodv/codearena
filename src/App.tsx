@@ -2,6 +2,10 @@ import { useEffect, useState } from "react";
 import { puzzles, arcadePuzzles } from "./puzzles";
 import { StudyLibrary } from "./components/StudyLibrary";
 import { useMobileViewport } from "./components/useMobileViewport";
+import { ArenaMark, PatternGlyph, GameIcon } from "./components/ArcadeArt";
+import { Editor } from "./components/Editor";
+import { CATEGORY_LABELS, TEST_CATEGORY_IDS } from "./game/categories";
+import { repairDistance } from "./game/repairDistance";
 import { PuzzlePage } from "./components/PuzzlePage";
 import {
   activeStreak,
@@ -89,7 +93,7 @@ export default function App() {
           aria-label="Code Repair Arena home"
         >
           <span className="brand-mark" aria-hidden="true">
-            //
+            <ArenaMark />
           </span>
           <span>
             CODE REPAIR<span className="brand-light">ARENA</span>
@@ -97,10 +101,10 @@ export default function App() {
         </button>
         <div className="header-right">
           <span className="local-indicator">
-            <i className="status-dot" /> PERSONAL WORKBENCH
+            <i className="status-dot" /> THE DAILY LOGIC ARCADE
           </span>
           <span className="header-streak">
-            <b>{streak}</b> day streak
+            <GameIcon name="flame" /> <b>{streak}</b> day streak
           </span>
         </div>
       </header>
@@ -109,19 +113,14 @@ export default function App() {
           onClick={() => showSection("arena")}
           aria-current={section === "arena" ? "page" : undefined}
         >
-          <span className="nav-icon" aria-hidden="true">
-            ⌘
-          </span>{" "}
-          Play arena <span className="nav-count">08</span>
+          <GameIcon name="play" /> Daily & practice
         </button>
         <button
           onClick={() => showSection("library")}
           aria-current={section === "library" ? "page" : undefined}
         >
-          <span className="nav-icon" aria-hidden="true">
-            ▤
-          </span>{" "}
-          Study library <span className="nav-count">110</span>
+          <GameIcon name="packs" /> Problem sets{" "}
+          <span className="nav-count">110</span>
         </button>
       </nav>
       {storageError && (
@@ -180,42 +179,27 @@ export default function App() {
         <main className="home">
           <div className="hero-heading">
             <div>
-              <p className="eyebrow">FIELD EXERCISES IN FINDING FAULTS</p>
+              <p className="eyebrow">A DAILY EXERCISE IN CLEVER THINKING</p>
               <h1>
-                Find the fault.
-                <br />
-                <span>Make the fix.</span>
+                One bug. <br />
+                <span>Your move.</span>
               </h1>
-              <p className="hero-sub">
-                118 almost-right Python programs. One loose thread in each.
-                <br />
-                Pull it apart, patch it up, and call it a good day’s work.
-              </p>
             </div>
-            <div className="hero-art" aria-hidden="true">
-              <div className="specimen-top">
-                <span>FAULT STUDY / 001</span>
-                <span>PYTHON</span>
-              </div>
-              <div className="specimen-code">
-                <span className="specimen-line">
-                  01 <b>for</b> i <b>in</b> range(n <del>- 1</del>):
-                </span>
-                <span className="specimen-line">02 check(items[i])</span>
-              </div>
-              <div className="fault-annotation">
-                <span>↑</span> ONE STEP TOO SOON.
-              </div>
-              <div className="specimen-bottom">
-                <span>SYMPTOM: LAST ITEM MISSED</span>
-                <span className="specimen-stamp">REPAIRABLE</span>
-              </div>
+            <div className="hero-note">
+              <span className="hero-note-line" />
+              <p>
+                Good code. One bad detail. <br />
+                Find the move that makes it click.
+              </p>
+              <span className="hero-note-caption">
+                NO MOVE LIMIT. JUST THE NEXT GOOD IDEA.
+              </span>
             </div>
           </div>
           <div className="daily-grid">
             <section className="daily-card">
               <div className="flex items-center justify-between gap-3">
-                <span className="eyebrow">01 / DAILY ASSIGNMENT</span>
+                <span className="eyebrow">THE DAILY PUZZLE</span>
                 <span className="small muted">
                   #{challengeNumber(date)}{" "}
                   <span className="date-separator">/</span>{" "}
@@ -238,14 +222,42 @@ export default function App() {
                   <h2>{today.title}</h2>
                   <p>
                     {today.mode === "repair"
-                      ? "The logic is close. One detail is off. Can you fix it?"
-                      : "Looks convincing. Find the input that proves it wrong."}
+                      ? "Almost correct. Find the detail that changes everything."
+                      : "A convincing solution. Can you find its counterexample?"}
                   </p>
                 </div>
-                <span className="challenge-symbol" aria-hidden="true">
-                  {today.mode === "repair" ? "R" : "B"}
-                </span>
+                <div className="daily-token" aria-hidden="true">
+                  <PatternGlyph pattern={today.pattern} />
+                  <span>
+                    {dailyDone
+                      ? "✓"
+                      : today.mode === "repair"
+                        ? `M${repairDistance(today.buggyCode, today.referenceCode)}`
+                        : "B!"}
+                  </span>
+                </div>
               </div>
+              {today.mode === "repair" && (
+                <div
+                  className="daily-objective"
+                  aria-label="Objective: pass all five test categories"
+                >
+                  <span className="objective-label">THE WIN CONDITION</span>
+                  <div>
+                    {TEST_CATEGORY_IDS.map((id, i) => (
+                      <span key={id} title={CATEGORY_LABELS[id]}>
+                        <i aria-hidden="true">{["B", "M", "E", "O", "P"][i]}</i>
+                        <small>
+                          {["Basic", "Minimal", "Edge", "Odd", "Speed"][i]}
+                        </small>
+                      </span>
+                    ))}
+                  </div>
+                  <span className="objective-note">
+                    Five categories. Turn them all green.
+                  </span>
+                </div>
+              )}
               <div className="daily-card-bottom">
                 <span className="muted small">
                   ~2 min <span className="date-separator">·</span> Python{" "}
@@ -256,12 +268,40 @@ export default function App() {
                   className="primary"
                   onClick={() => open(today.id, true)}
                 >
-                  {dailyDone ? "View result" : "Enter the arena"} <span>↗</span>
+                  <GameIcon name={dailyDone ? "trophy" : "play"} />{" "}
+                  {dailyDone ? "View result" : "Play the daily"}
                 </button>
+              </div>
+              <div
+                className="daily-code-preview"
+                aria-label="Today's code preview"
+              >
+                <div>
+                  <span>POSITION PREVIEW</span>
+                  <span>PYTHON</span>
+                </div>
+                <Editor
+                  value={today.buggyCode.slice(
+                    Math.max(
+                      0,
+                      today.buggyCode.indexOf(`def ${today.entrypoint}(`),
+                    ),
+                  )}
+                  onChange={() => {}}
+                  readOnly
+                  showTools={false}
+                />
+                <span className="preview-caption">
+                  {today.mode === "repair"
+                    ? "Find the fix. Every test must pass."
+                    : "Find an input that exposes the flaw."}
+                </span>
               </div>
             </section>
             <section className="streak-card">
-              <span className="eyebrow">YOUR SERVICE RECORD</span>
+              <span className="eyebrow">
+                <GameIcon name="flame" /> YOUR SCORECARD
+              </span>
               <div className="streak-number">
                 {streak.toString().padStart(2, "0")}
                 <small>day streak</small>
@@ -281,30 +321,30 @@ export default function App() {
                   </strong>
                 </span>
               </div>
-              <p>A little maintenance goes a long way.</p>
+              <p>A little practice. A sharper instinct.</p>
             </section>
           </div>
           <section className="practice-section">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">02 / THE PARTS DRAWER</span>
+                <span className="eyebrow">QUICK PLAY</span>
                 <h2>
-                  Pick your repair.<span className="count">08 CASES</span>
+                  Make your next move.<span className="count">8 originals</span>
                 </h2>
               </div>
               <span className="muted small">
-                Eight patterns. Eight ways to go wrong.
+                Eight patterns. Plenty of “aha”.
               </span>
             </div>
             <div className="practice-grid">
               {arcadePuzzles.map((p, i) => (
                 <button
-                  className="practice-card"
+                  className={`practice-card card-tone-${i % 4}`}
                   key={p.id}
                   onClick={() => open(p.id)}
                 >
                   <div className="practice-card-top">
-                    <span className="pattern-number">0{i + 1}</span>
+                    <PatternGlyph pattern={p.pattern} />
                     <span
                       className={
                         "mode-label " + (p.mode === "break" ? "mode-break" : "")
@@ -316,7 +356,7 @@ export default function App() {
                   <span className="pattern-name">{p.pattern}</span>
                   <h3>
                     {p.title}
-                    <span>↗</span>
+                    <GameIcon name="play" />
                   </h3>
                   <div className="practice-card-bottom">
                     <span className="difficulty">
@@ -337,8 +377,24 @@ export default function App() {
               ))}
             </div>
           </section>
+          <section className="more-bugs">
+            <div className="collection-emblem">
+              <PatternGlyph pattern="binary search" />
+            </div>
+            <div>
+              <p className="eyebrow">THE NEXT CHALLENGE</p>
+              <h2>Build your pattern recognition.</h2>
+              <p>
+                110 playable puzzles. Grind 75. NeetCode’s Blind 75. Pick a set
+                and settle in.
+              </p>
+            </div>
+            <button className="primary" onClick={() => showSection("library")}>
+              <GameIcon name="packs" /> Explore the sets
+            </button>
+          </section>
           <section className="how-it-works">
-            <span className="eyebrow">OPERATING INSTRUCTIONS</span>
+            <span className="eyebrow">THE RULES ARE SIMPLE</span>
             <div>
               <p>
                 <b>01</b>
@@ -357,8 +413,8 @@ export default function App() {
               <p>
                 <b>03</b>
                 <span>
-                  <strong>Run. Learn. Come back.</strong>100 points. Early hints
-                  cost 20. Misses cost 10.
+                  <strong>Run. Learn. Come back.</strong>Up to 100 points. Early
+                  hints cost 20. Misses cost 10.
                 </span>
               </p>
             </div>
@@ -367,8 +423,7 @@ export default function App() {
       )}
       <footer>
         <span>
-          CODE REPAIR ARENA{" "}
-          <span className="muted">/ CHECK. PATCH. REPEAT.</span>
+          CODE REPAIR ARENA <span className="muted">/ MAKE IT CLICK.</span>
         </span>
         <span>Runs in your browser. Progress stays here.</span>
       </footer>

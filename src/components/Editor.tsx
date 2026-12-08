@@ -58,9 +58,9 @@ export function Editor({
           if (u.docChanged) change.current(u.state.doc.toString());
         }),
         EditorView.theme({
-          "&": { fontSize: "13px", backgroundColor: "#182d3c" },
+          "&": { fontSize: "13px", backgroundColor: "#172a42" },
           ".cm-scroller": { overflow: "auto", minHeight: "290px" },
-          ".cm-gutters": { backgroundColor: "#182d3c", border: "none" },
+          ".cm-gutters": { backgroundColor: "#172a42", border: "none" },
           ".cm-content": { padding: "20px 0" },
         }),
       ],

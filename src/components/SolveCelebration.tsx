@@ -1,13 +1,16 @@
+import { VictoryBoard, GameIcon } from "./ArcadeArt";
 import { useEffect, useRef, type CSSProperties } from "react";
 
 export function SolveCelebration({
   title,
+  mode,
   points,
   attempts,
   onNext,
   onDismiss,
 }: {
   title: string;
+  mode: "repair" | "break";
   points: number;
   attempts: number;
   onNext: () => void;
@@ -35,11 +38,11 @@ export function SolveCelebration({
                 "--spin": `${i % 2 ? -720 : 720}deg`,
                 "--delay": `${(i % 7) * 0.035}s`,
                 background: [
-                  "#e96532",
-                  "#233e50",
-                  "#e8c55c",
-                  "#428a7d",
-                  "#f1e9d9",
+                  "#ff8e72",
+                  "#b9a0f7",
+                  "#ffdb70",
+                  "#b9e95f",
+                  "#8dd6f5",
                 ][i % 5],
               } as CSSProperties
             }
@@ -53,13 +56,15 @@ export function SolveCelebration({
       >
         ×
       </button>
-      <div className="celebration-icon" aria-hidden="true">
-        ✓
-      </div>
-      <p className="eyebrow">REPAIR REPORT / COMPLETE</p>
-      <h2 id="celebration-title">Back in working order.</h2>
+      <VictoryBoard mode={mode} />
+      <p className="eyebrow">
+        {mode === "repair"
+          ? "ALL FIVE CATEGORIES. ALL GREEN."
+          : "COUNTEREXAMPLE FOUND."}
+      </p>
+      <h2 id="celebration-title">Well played.</h2>
       <p className="celebration-subtitle">
-        You cracked <strong>{title}</strong>.
+        You solved <strong>{title}</strong>.
       </p>
       <div className="celebration-stats">
         <span>
@@ -71,7 +76,7 @@ export function SolveCelebration({
         </span>
       </div>
       <button className="primary celebration-next" onClick={onNext} autoFocus>
-        Next problem <span>→</span>
+        <GameIcon name="play" /> Next problem
       </button>
       <button className="text-button celebration-review" onClick={onDismiss}>
         Review my solution

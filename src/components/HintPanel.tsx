@@ -25,7 +25,7 @@ export function HintPanel({
   return (
     <section className="hint-panel" ref={panel} aria-label="Hint guidance">
       <div className="hint-panel-heading">
-        <span>WORKBENCH NOTES / GUIDANCE</span>
+        <span>A NUDGE IN THE RIGHT DIRECTION</span>
         <button
           className="text-button"
           onClick={onDismiss}

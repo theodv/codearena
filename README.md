@@ -133,3 +133,9 @@ Membership and title/link metadata were verified on **2026-12-08** from these pr
 - [Blind 75 on NeetCode](https://neetcode.io/practice/practice/blind75) and NeetCode's [published problem-site metadata](https://github.com/neetcode-gh/leetcode/blob/main/.problemSiteData.json), filtered by `blind75`.
 
 The catalog, code, and test fixtures are bundled in the static app; browsing or playing does not require a source-site account. Node validation executes every reference and buggy program in a separate Pyodide worker with per-case deadlines, checks examples, catches every intended bug, verifies output/error handling, and exercises timeout termination and recovery. Unit tests additionally require one playable puzzle per catalog entry and check alternative valid outputs. When changing collection puzzles, edit `src/puzzles/collections.json`, preserve source IDs, and run all three verification commands above.
+
+## Visual design
+
+The Arena uses a restrained puzzle-board theme: a daily code position, geometric pieces based on each algorithm pattern, tactile category squares, and a tile-flip victory board. The daily preview is read-only and performs no Python execution. Its five neutral target tiles explain the Repair win condition; actual pass/fail history appears after running a puzzle. Break It victories show one success tile for the counterexample.
+
+Space Grotesk and DM Sans are bundled locally through Fontsource; viewing the interface does not contact a font service. SVG marks and pattern pieces are original code assets in `src/components/ArcadeArt.tsx`. Press feedback, tile animations, and confetti respect reduced-motion preferences. The iPhone-safe controls and keyboard viewport handling remain in place.
