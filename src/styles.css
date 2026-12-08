@@ -1584,3 +1584,116 @@ footer > span:first-child {
     max-width: 70px;
   }
 }
+
+.hint-panel {
+  margin: 24px 0;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  padding: 22px 24px;
+  scroll-margin: 24px;
+  animation: hint-arrive 0.2s ease-out;
+}
+.hint-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font: 12px/1.5 var(--mono);
+  color: var(--accent);
+}
+.hint-panel-heading .text-button {
+  font-size: 14px;
+}
+.hint-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+.hint-tiers button {
+  font: 14px/1.5 var(--mono);
+  padding: 7px 10px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.hint-tiers button:disabled {
+  color: var(--muted);
+  opacity: 0.6;
+}
+.hint-tiers .hint-tier-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+}
+.hint-body h2 {
+  font:
+    400 26px Georgia,
+    serif;
+  margin: 18px 0 12px;
+}
+.hint-body h2 span {
+  font: 12px var(--mono);
+  color: var(--muted);
+  margin-left: 10px;
+}
+.hint-body p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+  max-width: 780px;
+}
+.hint-body pre {
+  background: #182d3c;
+  color: #e6ece5;
+  padding: 16px 18px;
+  font: 14px/1.8 var(--mono);
+  overflow: auto;
+  margin: 17px 0 0;
+}
+.hint-panel-footnote {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+@keyframes hint-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 480px) {
+  .hint-panel {
+    padding: 18px 16px;
+  }
+  .hint-panel-heading {
+    font-size: 11px;
+  }
+  .hint-tiers {
+    gap: 6px;
+  }
+  .hint-tiers button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .hint-body pre {
+    font-size: 13px;
+    padding: 13px;
+  }
+  .hint-body h2 {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint-panel {
+    animation: none;
+  }
+}

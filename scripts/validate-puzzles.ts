@@ -25,6 +25,15 @@ for (const puzzle of puzzles) {
     if (!buggy.ok || !equal(buggy.output, reference.output)) failures++;
   }
   assert(failures > 0, `${puzzle.id}: bug was not detected`);
+  if (puzzle.mode === "break") {
+    const args = JSON.parse(puzzle.hints[2].code!);
+    const reference = run(puzzle.referenceCode, puzzle.entrypoint, args);
+    const buggy = run(puzzle.buggyCode, puzzle.entrypoint, args);
+    assert(
+      reference.ok && (!buggy.ok || !equal(buggy.output, reference.output)),
+      `${puzzle.id}: final hint must expose the bug`,
+    );
+  }
   console.log(
     `✓ ${puzzle.id}: reference passes, bug caught by ${failures} case(s)`,
   );

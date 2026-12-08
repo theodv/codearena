@@ -59,6 +59,7 @@ export type AttemptRecord = z.infer<typeof attemptRecordSchema>;
 export const sessionSchema = z.object({
   attempts: z.number().int().nonnegative(),
   hint: z.boolean(),
+  hintTier: z.number().int().min(0).max(3).optional(),
   solved: z.boolean(),
   code: z.string(),
   input: z.string(),

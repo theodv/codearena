@@ -298,8 +298,8 @@ export default function App() {
               <p>
                 <b>03</b>
                 <span>
-                  <strong>Run. Learn. Come back.</strong>100 points. Hints cost
-                  20. Misses cost 10.
+                  <strong>Run. Learn. Come back.</strong>100 points. Early hints
+                  cost 20. Misses cost 10.
                 </span>
               </p>
             </div>

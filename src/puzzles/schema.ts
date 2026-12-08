@@ -43,6 +43,15 @@ export const puzzleSchema = z.object({
       "All five test categories must be covered",
     ),
   hint: z.string().min(1),
+  hints: z
+    .array(
+      z.object({
+        title: z.string().min(1),
+        text: z.string().min(1),
+        code: z.string().min(1).optional(),
+      }),
+    )
+    .length(3),
   bugExplanation: z.string().min(1),
 });
 export const puzzleListSchema = z

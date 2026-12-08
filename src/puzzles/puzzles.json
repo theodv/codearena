@@ -4141,7 +4141,22 @@
       "expected": 7,
       "explanation": "The consecutive pairs sum to 3, 6, 6, and 7. The largest sum is 7, from the final pair [1, 6]."
     },
-    "testSuiteVersion": 2
+    "testSuiteVersion": 2,
+    "hints": [
+      {
+        "title": "Nudge",
+        "text": "Imagine moving a window of k readings from the very start to the very end. Is every possible window checked?"
+      },
+      {
+        "title": "Direction",
+        "text": "The last window ends at the final reading. Inspect the upper bound of the loop: Python excludes that bound."
+      },
+      {
+        "title": "Concrete fix",
+        "text": "Let right visit the final valid index by removing the extra subtraction from the range bound. Replace the loop header with:",
+        "code": "for right in range(k, len(readings)):"
+      }
+    ]
   },
   {
     "id": "cargo-pair",
@@ -8276,7 +8291,22 @@
       "expected": true,
       "explanation": "The weights at positions 0 and 2 are 1 and 6. They add to 7, so a pair of distinct crates exists."
     },
-    "testSuiteVersion": 2
+    "testSuiteVersion": 2,
+    "hints": [
+      {
+        "title": "Nudge",
+        "text": "Two crates means two distinct positions. Equal weights are allowed, but reusing the same crate is not."
+      },
+      {
+        "title": "Direction",
+        "text": "Think about what happens when the left and right pointers meet. At that moment, both refer to one crate."
+      },
+      {
+        "title": "Counterexample",
+        "text": "Try the arguments below. There is only one crate, so the reference returns false. The flawed code adds that crate to itself and returns true.",
+        "code": "[[5], 10]"
+      }
+    ]
   },
   {
     "id": "shelf-marker",
@@ -12413,7 +12443,22 @@
       "expected": 1,
       "explanation": "The first label at least 3 is at index 1. Return its index, not its value; positions start at zero."
     },
-    "testSuiteVersion": 2
+    "testSuiteVersion": 2,
+    "hints": [
+      {
+        "title": "Nudge",
+        "text": "The answer is the first qualifying position. Think about what should happen when a label exactly equals the target."
+      },
+      {
+        "title": "Direction",
+        "text": "An equal label is still a possible answer, so the search should keep it on the high side rather than skip past it."
+      },
+      {
+        "title": "Concrete fix",
+        "text": "Use a strict comparison in the branch that advances low. Keep the existing else branch so equal labels move high back to mid:",
+        "code": "if labels[mid] < target:\n    low = mid + 1\nelse:\n    high = mid"
+      }
+    ]
   },
   {
     "id": "energy-ledger",
@@ -16565,7 +16610,22 @@
       "expected": 5,
       "explanation": "Include both endpoint positions: the changes at indices 1 and 2 are -2 and 7, giving -2 + 7 = 5."
     },
-    "testSuiteVersion": 2
+    "testSuiteVersion": 2,
+    "hints": [
+      {
+        "title": "Nudge",
+        "text": "The requested range includes both endpoint positions. Check that neither endpoint is left out."
+      },
+      {
+        "title": "Direction",
+        "text": "prefix[i] stores the sum of the first i changes, stopping before index i. Which prefix includes the change at end?"
+      },
+      {
+        "title": "Concrete fix",
+        "text": "Use end + 1 for the inclusive upper endpoint; keep start unchanged so earlier changes are removed:",
+        "code": "return prefix[end + 1] - prefix[start]"
+      }
+    ]
   },
   {
     "id": "bracket-radio",
@@ -16658,7 +16718,22 @@
       "expected": true,
       "explanation": "Each opening parenthesis is closed before the next pair begins, and no unmatched parentheses remain."
     },
-    "testSuiteVersion": 2
+    "testSuiteVersion": 2,
+    "hints": [
+      {
+        "title": "Nudge",
+        "text": "A balanced message must finish with every opening parenthesis matched, not just avoid an unexpected closing parenthesis."
+      },
+      {
+        "title": "Direction",
+        "text": "A message can reach the end without throwing or returning early and still have opening parentheses left on the stack."
+      },
+      {
+        "title": "Counterexample",
+        "text": "Submit one unmatched opening parenthesis. The correct answer is false, but the flawed solution reaches its final return True.",
+        "code": "[\"(\"]"
+      }
+    ]
   },
   {
     "id": "echo-distance",
@@ -20788,7 +20863,22 @@
       "expected": 1,
       "explanation": "ID 4 appears at positions 0, 2, and 3. The closest equal IDs are at positions 2 and 3, a distance of 1 apart."
     },
-    "testSuiteVersion": 2
+    "testSuiteVersion": 2,
+    "hints": [
+      {
+        "title": "Nudge",
+        "text": "A distance needs two different sightings of an ID. Check whether the saved position really refers to an earlier sighting."
+      },
+      {
+        "title": "Direction",
+        "text": "The current position is written into last before the old one is read. Measure the gap before replacing the saved position."
+      },
+      {
+        "title": "Concrete fix",
+        "text": "Move the map update below the gap calculation inside the loop. The loop body should be:",
+        "code": "if value in last:\n    best = min(best, i - last[value])\nlast[value] = i"
+      }
+    ]
   },
   {
     "id": "island-hops",
@@ -32978,7 +33068,22 @@
       "expected": 2,
       "explanation": "From island 0, take a ferry to island 1, then another to island 2. The shortest route uses 2 hops."
     },
-    "testSuiteVersion": 2
+    "testSuiteVersion": 2,
+    "hints": [
+      {
+        "title": "Nudge",
+        "text": "Distinguish the number of islands you have stood on from the number of ferry rides you have taken."
+      },
+      {
+        "title": "Direction",
+        "text": "If start already equals goal, no ferry is needed. Look at the hop count attached to the starting island in the queue."
+      },
+      {
+        "title": "Concrete fix",
+        "text": "Start at zero hops and continue adding one only when traversing a ferry connection. Replace the queue initialization with:",
+        "code": "queue = deque([(start, 0)])"
+      }
+    ]
   },
   {
     "id": "studio-bookings",
@@ -49145,6 +49250,21 @@
       "expected": true,
       "explanation": "The booking from 2 to 3 takes place during the booking from 1 to 4, so the studio is double-booked."
     },
-    "testSuiteVersion": 2
+    "testSuiteVersion": 2,
+    "hints": [
+      {
+        "title": "Nudge",
+        "text": "Read the endpoint rule carefully: a booking ends just before its end time, so sharing an endpoint can be valid."
+      },
+      {
+        "title": "Direction",
+        "text": "Compare two bookings where the second begins exactly when the first ends. A non-strict comparison treats that handoff as an overlap."
+      },
+      {
+        "title": "Counterexample",
+        "text": "These bookings only touch at time 3. The reference returns false, while the flawed comparison reports an overlap:",
+        "code": "[[[1, 3], [3, 5]]]"
+      }
+    ]
   }
 ]

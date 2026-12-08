@@ -30,8 +30,8 @@ Run `npm run build` and publish the contents of `dist/` to a static host. No env
 - Practice: select a puzzle under its pattern card. Practice results do not increase the daily streak.
 - Repair: edit the Python function, then run every supplied test. All must pass. The live side meter shows M1, M2, etc. as an estimate of line edits to one known passing solution; a move inserts, deletes, or replaces one nonblank, non-comment line. It is not a guarantee of the minimum distance to any valid fix. Alternate solutions may pass sooner. There is no edit limit, and passing tests overrides the estimate with Passed. M0 automatically checks all tests after a short editing pause. A successful check opens a congratulations dialog with confetti and a Next problem button. Next problem enters the next unfinished practice session, wrapping around the puzzle list; daily streaks only change for daily completions. Other valid solutions still work with the Run button.
 - Break It: the displayed Python is read-only. Enter an outer JSON array containing the function arguments. A valid reference result must differ from the flawed solution, or the flawed solution must throw or time out.
-- Score: `max(10, 100 − 10 × failed attempts − 20 × hint used)`. A successful attempt has no cost. Input validation and runtime download failures do not count as attempts. Reset restores code without clearing attempts or hint penalties.
-- The hint costs 20 once per session. A solved session stays solved; daily and practice sessions are separate.
+- Score: `max(10, 100 − 10 × failed attempts − 20 × manual hint used)`. A successful attempt has no cost. Input validation and runtime download failures do not count as attempts. Reset restores code without clearing attempts or hint penalties.
+- Each incorrect run automatically reveals the next hint tier: Nudge, Direction, then a concrete fix (or a counterexample for Break It). Guidance appears below the editor and caps at tier 3. Automatic hints add no extra penalty beyond the failed-attempt cost. The manual Hint / Next hint button reveals the next tier early for a one-time 20-point cost; reviewing already-unlocked hints is free. Dismiss hides guidance until the next failure or manual reveal. Hint tiers persist across refreshes, and Reset does not rewind them. A solved session stays solved; daily and practice sessions are separate.
 - Attempts, code drafts, input drafts, hints, completions, per-puzzle best scores, current streak, last completed UTC date, and best streak are stored in localStorage. Browser storage is the only persistence; it is not shared between devices. A missed UTC day resets the active streak. Clearing site data resets progress.
 - Every completed run adds a row to the saved run history: five category squares per Repair run, or one square indicating whether a Break It input exposed the bug. Attempts remain unlimited. Reset retains the history and penalties. Existing saved sessions keep their progress; only new runs have history rows. Legacy per-test rows remain labeled and are omitted from category-grid sharing when new category rows exist. Saved Repair completions from an older suite version must be checked again against the expanded suite; old scores and streaks remain intact. Successful rechecks do not count as failed attempts.
 - Copy the result after solving, including its spoiler-free square grid. The fixed Repair order is Basic, Empty/minimal, Boundary, Duplicates/negatives, Performance. Every category contains two tests. Green means every test passed; red means none passed; yellow means mixed results or a 2-second timeout. Timeout squares carry ! and mixed squares ~. Large input tests use up to thousands of elements; this checks the per-case deadline, not asymptotic complexity. Challenge numbers are days since 1970-01-01, plus one, so numbering is stable without a backend.
@@ -59,11 +59,26 @@ Append an object to `src/puzzles/puzzles.json`. `src/puzzles/schema.ts` validate
   "testSuiteVersion": 2,
   "tests": [{ "args": [3], "expected": 3, "category": "basic" }],
   "hint": "Point toward the mistake without giving the edit away.",
+  "hints": [
+    {
+      "title": "Nudge",
+      "text": "Check whether the returned value matches the contract."
+    },
+    {
+      "title": "Direction",
+      "text": "The final subtraction changes the supplied value."
+    },
+    {
+      "title": "Concrete fix",
+      "text": "Return the argument directly.",
+      "code": "return x"
+    }
+  ],
   "bugExplanation": "Explain the error after solving."
 }
 ```
 
-The abbreviated example above shows one test; a valid puzzle must cover all five category IDs: `basic`, `minimal`, `boundary`, `duplicates-negatives`, and `performance`. Add multiple cases per category and increase `testSuiteVersion` when changing a Repair suite. Tests are required in both modes. Include at least one exposing the bug and boundary cases. Use JSON-serializable inputs and outputs. Break It puzzles also need domain validation in `src/game/breakInput.ts` and an initial input in `PuzzlePage.tsx`; reject invalid counterexamples before executing. Run `npm run validate-puzzles`, `npm test`, and `npm run build` after edits.
+Every puzzle must provide exactly three `hints`, each with a title and text; the final tier should include a concrete `code` snippet or JSON counterexample. Keep the legacy `hint` field for compatibility. The abbreviated example above shows one test; a valid puzzle must cover all five category IDs: `basic`, `minimal`, `boundary`, `duplicates-negatives`, and `performance`. Add multiple cases per category and increase `testSuiteVersion` when changing a Repair suite. Tests are required in both modes. Include at least one exposing the bug and boundary cases. Use JSON-serializable inputs and outputs. Break It puzzles also need domain validation in `src/game/breakInput.ts` and an initial input in `PuzzlePage.tsx`; reject invalid counterexamples before executing. Run `npm run validate-puzzles`, `npm test`, and `npm run build` after edits.
 
 ## Architecture
 

@@ -20,6 +20,8 @@ import {
   CATEGORY_LABELS,
   type TestCategory,
 } from "../game/categories";
+import { HintPanel } from "./HintPanel";
+import { advanceHint } from "../game/hints";
 import { repairDistance } from "../game/repairDistance";
 type DisplayResult = {
   args: unknown[];
@@ -72,6 +74,12 @@ export function PuzzlePage({
   const [history, setHistory] = useState<AttemptRecord[]>(
     session?.history ?? [],
   );
+  const [hintTier, setHintTier] = useState(
+    session?.hintTier ?? (session?.hint ? 1 : 0),
+  );
+  const [hintVisible, setHintVisible] = useState(
+    (session?.hintTier ?? (session?.hint ? 1 : 0)) > 0,
+  );
   const [copied, setCopied] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
   const running = useRef(false);
@@ -93,6 +101,7 @@ export function PuzzlePage({
       history,
       suiteVersion: puzzle.testSuiteVersion,
       failedAttempts,
+      hintTier,
     });
   }, [
     code,
@@ -103,6 +112,7 @@ export function PuzzlePage({
     history,
     failedAttempts,
     puzzle.testSuiteVersion,
+    hintTier,
   ]);
   const runner = useRef<PyodideRunner | null>(null);
   useEffect(() => {
@@ -183,6 +193,12 @@ export function PuzzlePage({
         onSolved(attempts + 1, hint, failedAttempts);
       } else {
         setFailedAttempts((count) => count + 1);
+        const next = advanceHint(
+          { tier: hintTier, manualUsed: hint },
+          "incorrect-run",
+        );
+        setHintTier(next.tier);
+        setHintVisible(true);
       }
     } catch (e) {
       setError(String(e));
@@ -320,9 +336,22 @@ export function PuzzlePage({
             <button
               className="text-button"
               disabled={busy || solved}
-              onClick={() => setHint(true)}
+              onClick={() => {
+                const next = advanceHint(
+                  { tier: hintTier, manualUsed: hint },
+                  "manual",
+                );
+                setHintTier(next.tier);
+                setHint(next.manualUsed);
+                setHintVisible(true);
+              }}
             >
-              Hint <span className="muted">−20</span>
+              {hintTier === 3
+                ? "Review hints"
+                : hintTier
+                  ? "Next hint"
+                  : "Hint"}{" "}
+              {hintTier < 3 && !hint && <span className="muted">−20</span>}
             </button>
             <button
               className="text-button"
@@ -349,6 +378,14 @@ export function PuzzlePage({
           </button>
         </div>
       </section>
+      {hintVisible && hintTier > 0 && !solved && (
+        <HintPanel
+          key={attempts}
+          hints={puzzle.hints}
+          tier={hintTier}
+          onDismiss={() => setHintVisible(false)}
+        />
+      )}
       <AttemptHistory
         history={history}
         mode={puzzle.mode}
@@ -417,12 +454,6 @@ export function PuzzlePage({
         <p role="alert" className="notice red">
           {error}
         </p>
-      )}
-      {hint && (
-        <div className="notice">
-          <strong>Hint · −20 points</strong>
-          <p>{puzzle.hint}</p>
-        </div>
       )}
       {solved && (
         <div className="solved notice">
