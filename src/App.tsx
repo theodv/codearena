@@ -6,9 +6,15 @@ import { ArenaMark, PatternGlyph, GameIcon } from "./components/ArcadeArt";
 import { Editor } from "./components/Editor";
 import { CATEGORY_LABELS, TEST_CATEGORY_IDS } from "./game/categories";
 import { repairDistance } from "./game/repairDistance";
+import {
+  loadResetBackup,
+  resetProgressWithBackup,
+  restoreResetBackup,
+} from "./game/resetProgress";
 import { PuzzlePage } from "./components/PuzzlePage";
 import {
   activeStreak,
+  emptyProgress,
   challengeNumber,
   completeDay,
   dailyIndex,
@@ -46,7 +52,9 @@ export default function App() {
       date: string;
       origin: "arena" | "library";
     } | null>(null),
-    [storageError, setStorageError] = useState(false);
+    [storageError, setStorageError] = useState(false),
+    [resetBackup, setResetBackup] = useState(loadResetBackup),
+    [resetNotice, setResetNotice] = useState("");
   useEffect(() => {
     setStorageError(!saveProgress(progress));
   }, [progress]);
@@ -421,11 +429,64 @@ export default function App() {
           </section>
         </main>
       )}
+      {resetNotice && (
+        <p className="reset-notice" role="status">
+          {resetNotice}
+        </p>
+      )}
       <footer>
         <span>
           CODE REPAIR ARENA <span className="muted">/ MAKE IT CLICK.</span>
         </span>
-        <span>Runs in your browser. Progress stays here.</span>
+        <div className="footer-progress">
+          <span>Progress stays in this browser.</span>
+          {!current && (
+            <div className="reset-controls">
+              <button
+                className="text-button"
+                disabled={
+                  Object.keys(progress.sessions).length === 0 &&
+                  Object.keys(progress.bestScores).length === 0 &&
+                  progress.streak.best === 0
+                }
+                onClick={() => {
+                  if (!resetProgressWithBackup(progress)) {
+                    setResetNotice(
+                      "Could not reset safely. Your current progress is unchanged.",
+                    );
+                    return;
+                  }
+                  setResetBackup(progress);
+                  setProgress(emptyProgress());
+                  setResetNotice(
+                    "All 118 puzzles reset. Attempts, hints, saved code, scores, and streaks cleared. Undo reset is available below.",
+                  );
+                }}
+              >
+                Reset all progress
+              </button>
+              {resetBackup && (
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    const restored = restoreResetBackup();
+                    if (!restored) {
+                      setResetNotice(
+                        "Could not restore progress. Your recovery copy is still saved.",
+                      );
+                      return;
+                    }
+                    setProgress(restored);
+                    setResetBackup(null);
+                    setResetNotice("Previous progress restored.");
+                  }}
+                >
+                  Undo reset
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       </footer>
     </div>
   );

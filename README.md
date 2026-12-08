@@ -24,6 +24,19 @@ npm run preview           # Serve the production build locally
 
 Run `npm run build` and publish the contents of `dist/` to a static host. No environment variables, server, database, accounts, or SPA rewrite rules are needed. Use the host's Vite preset or configure build command `npm run build`, output directory `dist`. Relative asset paths also support deployment under a subdirectory. Serve over HTTPS for clipboard support; manual copying still works when clipboard access is unavailable.
 
+### Quick deploy with Netlify
+
+1. Run `npm ci` and `npm run build`, or unzip the prepared `outputs/code-repair-arena-dist.zip`.
+2. Sign in to Netlify, choose its Free plan, and open https://app.netlify.com/drop.
+3. Drop the built `dist/` folder (or the unzipped folder with `index.html` directly inside). Upload the built output rather than the source repository. Share the resulting HTTPS URL.
+4. On the live URL, open a puzzle and run its code once to verify the Pyodide download, worker execution, and share controls. Each visitor starts with their own empty local progress; development-browser progress is not part of the build.
+
+For automatic deployment, push this repository to GitHub, import it into Netlify, and select the production branch. `netlify.toml` supplies build command `npm run build`, publish directory `dist`, and Node 24. No environment secrets or backend configuration are needed. Future pushes trigger new builds. Manual updates require rebuilding and uploading the latest output again. Hosting remains subject to the provider's Free-plan usage limits.
+
+### Reset local progress
+
+The home/library footer has **Reset all progress**. It clears saved code/input drafts, attempts, hints, run history, completions, best scores, and all streak fields for this browser and origin. All 118 puzzle definitions remain intact. **Undo reset** restores the last snapshot, even after a refresh. If the backup cannot be saved, reset does not proceed. Clearing the browser's site data also removes the recovery copy. Reset does not modify another device's or the deployed site's storage.
+
 ## How to play
 
 - Daily challenge: one puzzle chosen from the ordered puzzle list by the UTC calendar day. It changes at 00:00 UTC, for everyone at the same time.

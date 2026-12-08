@@ -79,7 +79,7 @@ export function sessionIsSolved(
       session.suiteVersion === puzzle.testSuiteVersion)
   );
 }
-const progressSchema = z.object({
+export const progressSchema = z.object({
   version: z.literal(1),
   streak: streakSchema,
   bestScores: z.record(z.string(), z.number().min(10).max(100)),

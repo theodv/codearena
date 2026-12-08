@@ -3478,3 +3478,35 @@ footer {
     margin-left: 0;
   }
 }
+.footer-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.reset-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reset-controls .text-button {
+  font-size: 12px;
+  min-height: 44px;
+  padding: 7px 10px;
+}
+.reset-notice {
+  border: 1px solid #a0b68f;
+  border-radius: 8px;
+  background: #e4edd6;
+  padding: 15px 18px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+@media (max-width: 720px) {
+  .footer-progress {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
