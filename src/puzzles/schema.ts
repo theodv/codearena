@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { COMPARISONS } from "../game/judge";
 import { TEST_CATEGORY_IDS } from "../game/categories";
 const jsonValue: z.ZodType<unknown> = z.lazy(() =>
   z.union([
@@ -21,6 +22,15 @@ export const puzzleSchema = z.object({
     expected: jsonValue,
     explanation: z.string().min(1),
   }),
+  comparison: z.enum(COMPARISONS).default("exact"),
+  sourceProblem: z
+    .object({
+      id: z.string().min(1),
+      title: z.string().min(1),
+      url: z.url(),
+      collections: z.array(z.enum(["grind75", "blind75"])).min(1),
+    })
+    .optional(),
   mode: z.enum(["repair", "break"]),
   buggyCode: z.string().min(1),
   referenceCode: z.string().min(1),

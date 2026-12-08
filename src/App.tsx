@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { puzzles } from "./puzzles";
+import { puzzles, arcadePuzzles } from "./puzzles";
+import { StudyLibrary } from "./components/StudyLibrary";
+import { useMobileViewport } from "./components/useMobileViewport";
 import { PuzzlePage } from "./components/PuzzlePage";
 import {
   activeStreak,
@@ -14,12 +16,31 @@ import {
   type Session,
 } from "./game/progress";
 export default function App() {
+  useMobileViewport();
+  const [section, setSection] = useState<"arena" | "library">(() =>
+    window.location.hash === "#library" ? "library" : "arena",
+  );
+  useEffect(() => {
+    const update = () => {
+      setSection(window.location.hash === "#library" ? "library" : "arena");
+      setSelected(null);
+    };
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
+  const showSection = (next: "arena" | "library") => {
+    setSelected(null);
+    setSection(next);
+    window.history.replaceState(null, "", `#${next}`);
+    window.scrollTo(0, 0);
+  };
   const [progress, setProgress] = useState(loadProgress),
     [date, setDate] = useState(utcDate()),
     [selected, setSelected] = useState<{
       id: string;
       daily: boolean;
       date: string;
+      origin: "arena" | "library";
     } | null>(null),
     [storageError, setStorageError] = useState(false);
   useEffect(() => {
@@ -38,8 +59,14 @@ export default function App() {
   const current = selected
     ? puzzles.find((p) => p.id === selected.id)
     : undefined;
-  const open = (id: string, daily = false) => {
-    setSelected({ id, daily, date });
+  const open = (
+    id: string,
+    daily = false,
+    origin: "arena" | "library" = "arena",
+  ) => {
+    setSection("arena");
+    window.history.replaceState(null, "", "#arena");
+    setSelected({ id, daily, date, origin });
     window.scrollTo(0, 0);
   };
   const updateSession = (session: Session) =>
@@ -52,11 +79,13 @@ export default function App() {
     today,
   );
   return (
-    <div className="app-shell">
+    <div
+      className={`app-shell ${current && section === "arena" ? "in-puzzle" : ""}`}
+    >
       <header className="site-header">
         <button
           className="brand"
-          onClick={() => setSelected(null)}
+          onClick={() => showSection("arena")}
           aria-label="Code Repair Arena home"
         >
           <span className="brand-mark" aria-hidden="true">
@@ -75,13 +104,38 @@ export default function App() {
           </span>
         </div>
       </header>
+      <nav className="app-nav" aria-label="Main sections">
+        <button
+          onClick={() => showSection("arena")}
+          aria-current={section === "arena" ? "page" : undefined}
+        >
+          <span className="nav-icon" aria-hidden="true">
+            ⌘
+          </span>{" "}
+          Play arena <span className="nav-count">08</span>
+        </button>
+        <button
+          onClick={() => showSection("library")}
+          aria-current={section === "library" ? "page" : undefined}
+        >
+          <span className="nav-icon" aria-hidden="true">
+            ▤
+          </span>{" "}
+          Study library <span className="nav-count">110</span>
+        </button>
+      </nav>
       {storageError && (
         <p role="alert" className="notice">
           Browser storage is unavailable. Progress will last for this visit
           only.
         </p>
       )}
-      {current && selected ? (
+      <StudyLibrary
+        hidden={section !== "library"}
+        onPlay={(id) => open(id, false, "library")}
+        bestScores={progress.bestScores}
+      />
+      {section === "library" ? null : current && selected ? (
         <PuzzlePage
           key={key}
           puzzle={current}
@@ -89,7 +143,10 @@ export default function App() {
           date={selected.date}
           session={progress.sessions[key]}
           onSession={updateSession}
-          onBack={() => setSelected(null)}
+          onBack={() => showSection(selected.origin)}
+          backLabel={
+            selected.origin === "library" ? "Back to library" : "Back to arena"
+          }
           onNext={() => {
             const index = puzzles.findIndex((p) => p.id === current.id);
             const remaining = [
@@ -101,7 +158,7 @@ export default function App() {
                 (p) =>
                   !sessionIsSolved(progress.sessions[`practice:${p.id}`], p),
               ) ?? remaining[0];
-            if (next) open(next.id);
+            if (next) open(next.id, false, selected.origin);
           }}
           onSolved={(_attempts, hint, failedAttempts) =>
             setProgress((p) => ({
@@ -130,7 +187,7 @@ export default function App() {
                 <span>Make the fix.</span>
               </h1>
               <p className="hero-sub">
-                Eight almost-right Python programs. One loose thread in each.
+                118 almost-right Python programs. One loose thread in each.
                 <br />
                 Pull it apart, patch it up, and call it a good day’s work.
               </p>
@@ -199,8 +256,7 @@ export default function App() {
                   className="primary"
                   onClick={() => open(today.id, true)}
                 >
-                  {dailyDone ? "View result" : "Enter the arena"}{" "}
-                  <span>↗</span>
+                  {dailyDone ? "View result" : "Enter the arena"} <span>↗</span>
                 </button>
               </div>
             </section>
@@ -219,7 +275,10 @@ export default function App() {
                   </strong>
                 </span>
                 <span>
-                  Puzzles solved <strong>{solvedCount} / 8</strong>
+                  Puzzles solved{" "}
+                  <strong>
+                    {solvedCount} / {puzzles.length}
+                  </strong>
                 </span>
               </div>
               <p>A little maintenance goes a long way.</p>
@@ -238,7 +297,7 @@ export default function App() {
               </span>
             </div>
             <div className="practice-grid">
-              {puzzles.map((p, i) => (
+              {arcadePuzzles.map((p, i) => (
                 <button
                   className="practice-card"
                   key={p.id}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { puzzles } from "./index";
+import { arcadePuzzles as puzzles } from "./index";
 import { puzzleSchema, puzzleListSchema } from "./schema";
 describe("puzzle schema", () => {
   it("validates eight unique puzzles with 5 repair and 3 break", () => {

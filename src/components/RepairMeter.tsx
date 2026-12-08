@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, type CSSProperties } from "react";
 import { repairDistance } from "../game/repairDistance";
 export function RepairMeter({
   code,
@@ -34,7 +34,12 @@ export function RepairMeter({
       >
         <div
           className="meter-fill"
-          style={{ height: `${solved ? 100 : 100 / (moves + 1)}%` }}
+          style={
+            {
+              height: `${solved ? 100 : 100 / (moves + 1)}%`,
+              "--repair-fill": `${solved ? 100 : 100 / (moves + 1)}%`,
+            } as CSSProperties
+          }
         />
         <span className="meter-tick tick-one" />
         <span className="meter-tick tick-two" />
@@ -48,7 +53,12 @@ export function RepairMeter({
             : "No edit limit"}
       </p>
       <details className="meter-help">
-        <summary>How it works</summary>
+        <summary aria-label="How the move estimate works">
+          <span className="meter-help-full">How it works</span>
+          <span className="meter-help-mobile" aria-hidden="true">
+            ?
+          </span>
+        </summary>
         <p>
           One move inserts, deletes, or replaces one nonblank line. This is the
           distance to one known passing solution. Other valid fixes may pass

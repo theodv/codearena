@@ -1,5 +1,5 @@
 import type { CaseResult } from "../runner/types";
-import { repairPass } from "./judge";
+import { repairPass, type Comparison } from "./judge";
 export const TEST_CATEGORY_IDS = [
   "basic",
   "minimal",
@@ -29,15 +29,18 @@ export type CategorySummary = {
   total: number;
 };
 export function summarizeCategories(
-  tests: { category: TestCategory; expected: unknown }[],
+  tests: { category: TestCategory; expected: unknown; args?: unknown[] }[],
   results: CaseResult[],
+  comparison: Comparison = "exact",
 ): CategorySummary[] {
   return TEST_CATEGORY_IDS.map((category) => {
     const indices = tests.flatMap((test, i) =>
       test.category === category ? [i] : [],
     );
     const passed = indices.filter(
-      (i) => results[i] && repairPass(results[i], tests[i].expected),
+      (i) =>
+        results[i] &&
+        repairPass(results[i], tests[i].expected, comparison, tests[i].args),
     ).length;
     const timedOut = indices.some((i) => results[i]?.timedOut);
     return {

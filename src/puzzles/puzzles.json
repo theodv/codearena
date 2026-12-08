@@ -4,14 +4,29 @@
     "title": "Signal window",
     "pattern": "sliding window",
     "difficulty": 1,
+    "description": "A sensor logs integer readings. Return the largest sum of exactly k consecutive readings. The list is nonempty and 1 ≤ k ≤ its length.",
+    "example": {
+      "args": [
+        [
+          2,
+          1,
+          5,
+          1,
+          6
+        ],
+        2
+      ],
+      "expected": 7,
+      "explanation": "The consecutive pairs sum to 3, 6, 6, and 7. The largest sum is 7, from the final pair [1, 6]."
+    },
+    "comparison": "exact",
     "mode": "repair",
-    "description": "A sensor logs integer readings. Return the largest sum of exactly k consecutive readings. The list is nonempty and 1 \u2264 k \u2264 its length.",
     "buggyCode": "def solve(readings, k):\n    total = sum(readings[:k])\n    best = total\n    for right in range(k, len(readings) - 1):\n        total += readings[right] - readings[right - k]\n        best = max(best, total)\n    return best\n",
     "referenceCode": "def solve(readings, k):\n    total = sum(readings[:k])\n    best = total\n    for right in range(k, len(readings)):\n        total += readings[right] - readings[right - k]\n        best = max(best, total)\n    return best\n",
+    "testSuiteVersion": 2,
     "entrypoint": "solve",
     "tests": [
       {
-        "category": "basic",
         "args": [
           [
             2,
@@ -22,10 +37,10 @@
           ],
           2
         ],
-        "expected": 7
+        "expected": 7,
+        "category": "basic"
       },
       {
-        "category": "basic",
         "args": [
           [
             3,
@@ -36,30 +51,30 @@
           ],
           2
         ],
-        "expected": 6
+        "expected": 6,
+        "category": "basic"
       },
       {
-        "category": "minimal",
         "args": [
           [
             5
           ],
           1
         ],
-        "expected": 5
+        "expected": 5,
+        "category": "minimal"
       },
       {
-        "category": "minimal",
         "args": [
           [
             -3
           ],
           1
         ],
-        "expected": -3
+        "expected": -3,
+        "category": "minimal"
       },
       {
-        "category": "boundary",
         "args": [
           [
             1,
@@ -68,10 +83,10 @@
           ],
           1
         ],
-        "expected": 9
+        "expected": 9,
+        "category": "boundary"
       },
       {
-        "category": "boundary",
         "args": [
           [
             3,
@@ -79,10 +94,10 @@
           ],
           2
         ],
-        "expected": 7
+        "expected": 7,
+        "category": "boundary"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             -4,
@@ -91,10 +106,10 @@
           ],
           1
         ],
-        "expected": -2
+        "expected": -2,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             2,
@@ -104,10 +119,10 @@
           ],
           3
         ],
-        "expected": 6
+        "expected": 6,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "performance",
         "args": [
           [
             -8,
@@ -2113,10 +2128,10 @@
           ],
           41
         ],
-        "expected": 35
+        "expected": 35,
+        "category": "performance"
       },
       {
-        "category": "performance",
         "args": [
           [
             1,
@@ -4122,26 +4137,11 @@
           ],
           10
         ],
-        "expected": 108
+        "expected": 108,
+        "category": "performance"
       }
     ],
     "hint": "Does the loop visit the final reading?",
-    "bugExplanation": "The loop stopped one reading too early. Python ranges exclude their upper bound, so the final window was never checked.",
-    "example": {
-      "args": [
-        [
-          2,
-          1,
-          5,
-          1,
-          6
-        ],
-        2
-      ],
-      "expected": 7,
-      "explanation": "The consecutive pairs sum to 3, 6, 6, and 7. The largest sum is 7, from the final pair [1, 6]."
-    },
-    "testSuiteVersion": 2,
     "hints": [
       {
         "title": "Nudge",
@@ -4156,21 +4156,35 @@
         "text": "Let right visit the final valid index by removing the extra subtraction from the range bound. Replace the loop header with:",
         "code": "for right in range(k, len(readings)):"
       }
-    ]
+    ],
+    "bugExplanation": "The loop stopped one reading too early. Python ranges exclude their upper bound, so the final window was never checked."
   },
   {
     "id": "cargo-pair",
     "title": "Cargo pair",
     "pattern": "two pointers",
     "difficulty": 1,
-    "mode": "break",
     "description": "Two cargo weights must add up to the target. Given a sorted list of integer weights and an integer target, return whether two distinct positions form a pair. Submit JSON arguments: [[weights], target].",
+    "example": {
+      "args": [
+        [
+          1,
+          3,
+          6
+        ],
+        7
+      ],
+      "expected": true,
+      "explanation": "The weights at positions 0 and 2 are 1 and 6. They add to 7, so a pair of distinct crates exists."
+    },
+    "comparison": "exact",
+    "mode": "break",
     "buggyCode": "def solve(weights, target):\n    left, right = 0, len(weights) - 1\n    while left <= right:\n        total = weights[left] + weights[right]\n        if total == target:\n            return True\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return False\n",
     "referenceCode": "def solve(weights, target):\n    left, right = 0, len(weights) - 1\n    while left < right:\n        total = weights[left] + weights[right]\n        if total == target:\n            return True\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return False\n",
+    "testSuiteVersion": 2,
     "entrypoint": "solve",
     "tests": [
       {
-        "category": "basic",
         "args": [
           [
             1,
@@ -4179,10 +4193,10 @@
           ],
           7
         ],
-        "expected": true
+        "expected": true,
+        "category": "basic"
       },
       {
-        "category": "basic",
         "args": [
           [
             1,
@@ -4191,28 +4205,28 @@
           ],
           8
         ],
-        "expected": false
+        "expected": false,
+        "category": "basic"
       },
       {
-        "category": "minimal",
         "args": [
           [],
           4
         ],
-        "expected": false
+        "expected": false,
+        "category": "minimal"
       },
       {
-        "category": "minimal",
         "args": [
           [
             5
           ],
           10
         ],
-        "expected": false
+        "expected": false,
+        "category": "minimal"
       },
       {
-        "category": "boundary",
         "args": [
           [
             2,
@@ -4221,10 +4235,10 @@
           ],
           8
         ],
-        "expected": false
+        "expected": false,
+        "category": "boundary"
       },
       {
-        "category": "boundary",
         "args": [
           [
             1,
@@ -4232,10 +4246,10 @@
           ],
           9
         ],
-        "expected": true
+        "expected": true,
+        "category": "boundary"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             -5,
@@ -4245,10 +4259,10 @@
           ],
           -2
         ],
-        "expected": true
+        "expected": true,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             4,
@@ -4256,10 +4270,10 @@
           ],
           8
         ],
-        "expected": true
+        "expected": true,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "performance",
         "args": [
           [
             0,
@@ -6265,10 +6279,10 @@
           ],
           3997
         ],
-        "expected": true
+        "expected": true,
+        "category": "performance"
       },
       {
-        "category": "performance",
         "args": [
           [
             0,
@@ -8274,24 +8288,11 @@
           ],
           3998
         ],
-        "expected": false
+        "expected": false,
+        "category": "performance"
       }
     ],
     "hint": "Can one cargo crate be paired with itself?",
-    "bugExplanation": "Using \u2264 lets both pointers land on the same position, pairing one weight with itself.",
-    "example": {
-      "args": [
-        [
-          1,
-          3,
-          6
-        ],
-        7
-      ],
-      "expected": true,
-      "explanation": "The weights at positions 0 and 2 are 1 and 6. They add to 7, so a pair of distinct crates exists."
-    },
-    "testSuiteVersion": 2,
     "hints": [
       {
         "title": "Nudge",
@@ -8306,21 +8307,46 @@
         "text": "Try the arguments below. There is only one crate, so the reference returns false. The flawed code adds that crate to itself and returns true.",
         "code": "[[5], 10]"
       }
-    ]
+    ],
+    "bugExplanation": "Using ≤ lets both pointers land on the same position, pairing one weight with itself."
   },
   {
     "id": "shelf-marker",
     "title": "Shelf marker",
     "pattern": "binary search",
     "difficulty": 2,
-    "mode": "repair",
     "description": "Sorted shelf labels may repeat. Return the index of the first label greater than or equal to target, or the length of the list if no label qualifies.",
+    "example": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          8
+        ],
+        3
+      ],
+      "expected": 1,
+      "explanation": "The first label at least 3 is at index 1. Return its index, not its value; positions start at zero."
+    },
+    "comparison": "exact",
+    "mode": "repair",
     "buggyCode": "def solve(labels, target):\n    low, high = 0, len(labels)\n    while low < high:\n        mid = (low + high) // 2\n        if labels[mid] <= target:\n            low = mid + 1\n        else:\n            high = mid\n    return low\n",
     "referenceCode": "def solve(labels, target):\n    low, high = 0, len(labels)\n    while low < high:\n        mid = (low + high) // 2\n        if labels[mid] < target:\n            low = mid + 1\n        else:\n            high = mid\n    return low\n",
+    "testSuiteVersion": 2,
     "entrypoint": "solve",
     "tests": [
       {
-        "category": "basic",
+        "args": [
+          [
+            4
+          ],
+          4
+        ],
+        "expected": 0,
+        "category": "minimal"
+      },
+      {
         "args": [
           [
             1,
@@ -8329,10 +8355,10 @@
           ],
           3
         ],
-        "expected": 1
+        "expected": 1,
+        "category": "basic"
       },
       {
-        "category": "basic",
         "args": [
           [
             2,
@@ -8341,28 +8367,18 @@
           ],
           8
         ],
-        "expected": 2
+        "expected": 2,
+        "category": "basic"
       },
       {
-        "category": "minimal",
         "args": [
           [],
           4
         ],
-        "expected": 0
+        "expected": 0,
+        "category": "minimal"
       },
       {
-        "category": "minimal",
-        "args": [
-          [
-            4
-          ],
-          4
-        ],
-        "expected": 0
-      },
-      {
-        "category": "boundary",
         "args": [
           [
             2,
@@ -8370,10 +8386,10 @@
           ],
           9
         ],
-        "expected": 2
+        "expected": 2,
+        "category": "boundary"
       },
       {
-        "category": "boundary",
         "args": [
           [
             2,
@@ -8381,10 +8397,10 @@
           ],
           1
         ],
-        "expected": 0
+        "expected": 0,
+        "category": "boundary"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             1,
@@ -8394,10 +8410,10 @@
           ],
           3
         ],
-        "expected": 1
+        "expected": 1,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             -5,
@@ -8407,10 +8423,10 @@
           ],
           -2
         ],
-        "expected": 1
+        "expected": 1,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "performance",
         "args": [
           [
             0,
@@ -10416,10 +10432,10 @@
           ],
           1999
         ],
-        "expected": 1999
+        "expected": 1999,
+        "category": "performance"
       },
       {
-        "category": "performance",
         "args": [
           [
             7,
@@ -12425,25 +12441,11 @@
           ],
           7
         ],
-        "expected": 0
+        "expected": 0,
+        "category": "performance"
       }
     ],
     "hint": "Which side should keep a label equal to the target?",
-    "bugExplanation": "The comparison discarded equal labels. A lower-bound search must retain them on the candidate side.",
-    "example": {
-      "args": [
-        [
-          1,
-          3,
-          3,
-          8
-        ],
-        3
-      ],
-      "expected": 1,
-      "explanation": "The first label at least 3 is at index 1. Return its index, not its value; positions start at zero."
-    },
-    "testSuiteVersion": 2,
     "hints": [
       {
         "title": "Nudge",
@@ -12458,21 +12460,37 @@
         "text": "Use a strict comparison in the branch that advances low. Keep the existing else branch so equal labels move high back to mid:",
         "code": "if labels[mid] < target:\n    low = mid + 1\nelse:\n    high = mid"
       }
-    ]
+    ],
+    "bugExplanation": "The comparison discarded equal labels. A lower-bound search must retain them on the candidate side."
   },
   {
     "id": "energy-ledger",
     "title": "Energy ledger",
     "pattern": "prefix sums",
     "difficulty": 1,
+    "description": "An energy ledger stores daily changes. Return the sum from index start through index end, both inclusive. Inputs always satisfy 0 ≤ start ≤ end < len(changes).",
+    "example": {
+      "args": [
+        [
+          4,
+          -2,
+          7,
+          1
+        ],
+        1,
+        2
+      ],
+      "expected": 5,
+      "explanation": "Include both endpoint positions: the changes at indices 1 and 2 are -2 and 7, giving -2 + 7 = 5."
+    },
+    "comparison": "exact",
     "mode": "repair",
-    "description": "An energy ledger stores daily changes. Return the sum from index start through index end, both inclusive. Inputs always satisfy 0 \u2264 start \u2264 end < len(changes).",
     "buggyCode": "def solve(changes, start, end):\n    prefix = [0]\n    for change in changes:\n        prefix.append(prefix[-1] + change)\n    return prefix[end] - prefix[start]\n",
     "referenceCode": "def solve(changes, start, end):\n    prefix = [0]\n    for change in changes:\n        prefix.append(prefix[-1] + change)\n    return prefix[end + 1] - prefix[start]\n",
+    "testSuiteVersion": 2,
     "entrypoint": "solve",
     "tests": [
       {
-        "category": "basic",
         "args": [
           [
             2,
@@ -12483,10 +12501,10 @@
           1,
           2
         ],
-        "expected": 7
+        "expected": 7,
+        "category": "basic"
       },
       {
-        "category": "basic",
         "args": [
           [
             1,
@@ -12496,10 +12514,10 @@
           0,
           1
         ],
-        "expected": 5
+        "expected": 5,
+        "category": "basic"
       },
       {
-        "category": "minimal",
         "args": [
           [
             9
@@ -12507,10 +12525,10 @@
           0,
           0
         ],
-        "expected": 9
+        "expected": 9,
+        "category": "minimal"
       },
       {
-        "category": "minimal",
         "args": [
           [
             0
@@ -12518,10 +12536,10 @@
           0,
           0
         ],
-        "expected": 0
+        "expected": 0,
+        "category": "minimal"
       },
       {
-        "category": "boundary",
         "args": [
           [
             1,
@@ -12531,10 +12549,10 @@
           0,
           2
         ],
-        "expected": 6
+        "expected": 6,
+        "category": "boundary"
       },
       {
-        "category": "boundary",
         "args": [
           [
             4,
@@ -12544,10 +12562,10 @@
           2,
           2
         ],
-        "expected": 7
+        "expected": 7,
+        "category": "boundary"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             4,
@@ -12558,10 +12576,10 @@
           1,
           2
         ],
-        "expected": 5
+        "expected": 5,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             -3,
@@ -12571,10 +12589,10 @@
           0,
           1
         ],
-        "expected": -6
+        "expected": -6,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "performance",
         "args": [
           [
             -5,
@@ -14581,10 +14599,10 @@
           7,
           1998
         ],
-        "expected": 2
+        "expected": 2,
+        "category": "performance"
       },
       {
-        "category": "performance",
         "args": [
           [
             2,
@@ -16591,26 +16609,11 @@
           0,
           1999
         ],
-        "expected": 4000
+        "expected": 4000,
+        "category": "performance"
       }
     ],
     "hint": "What does prefix[i] include?",
-    "bugExplanation": "prefix[i] contains the first i items. An inclusive end requires prefix[end + 1].",
-    "example": {
-      "args": [
-        [
-          4,
-          -2,
-          7,
-          1
-        ],
-        1,
-        2
-      ],
-      "expected": 5,
-      "explanation": "Include both endpoint positions: the changes at indices 1 and 2 are -2 and 7, giving -2 + 7 = 5."
-    },
-    "testSuiteVersion": 2,
     "hints": [
       {
         "title": "Nudge",
@@ -16625,92 +16628,15 @@
         "text": "Use end + 1 for the inclusive upper endpoint; keep start unchanged so earlier changes are removed:",
         "code": "return prefix[end + 1] - prefix[start]"
       }
-    ]
+    ],
+    "bugExplanation": "prefix[i] contains the first i items. An inclusive end requires prefix[end + 1]."
   },
   {
     "id": "bracket-radio",
     "title": "Bracket radio",
     "pattern": "stack",
     "difficulty": 1,
-    "mode": "break",
     "description": "A radio sends only parentheses. Return whether every opening parenthesis has a matching closing one in the right order. The empty string is balanced. Submit JSON arguments: [\"parentheses\"].",
-    "buggyCode": "def solve(message):\n    stack = []\n    for char in message:\n        if char == \"(\":\n            stack.append(char)\n        elif not stack:\n            return False\n        else:\n            stack.pop()\n    return True\n",
-    "referenceCode": "def solve(message):\n    stack = []\n    for char in message:\n        if char == \"(\":\n            stack.append(char)\n        elif not stack:\n            return False\n        else:\n            stack.pop()\n    return len(stack) == 0\n",
-    "entrypoint": "solve",
-    "tests": [
-      {
-        "category": "basic",
-        "args": [
-          "()()"
-        ],
-        "expected": true
-      },
-      {
-        "category": "basic",
-        "args": [
-          "(())()"
-        ],
-        "expected": true
-      },
-      {
-        "category": "minimal",
-        "args": [
-          ""
-        ],
-        "expected": true
-      },
-      {
-        "category": "minimal",
-        "args": [
-          "("
-        ],
-        "expected": false
-      },
-      {
-        "category": "boundary",
-        "args": [
-          ")("
-        ],
-        "expected": false
-      },
-      {
-        "category": "boundary",
-        "args": [
-          "(()"
-        ],
-        "expected": false
-      },
-      {
-        "category": "duplicates-negatives",
-        "args": [
-          "(((())))"
-        ],
-        "expected": true
-      },
-      {
-        "category": "duplicates-negatives",
-        "args": [
-          "(()())("
-        ],
-        "expected": false
-      },
-      {
-        "category": "performance",
-        "args": [
-          "(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))"
-        ],
-        "expected": true
-      },
-      {
-        "category": "performance",
-        "args": [
-          "()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()("
-        ],
-        "expected": false
-      }
-    ],
-    "hint": "What if openings remain after the last character?",
-    "bugExplanation": "Checking only unexpected closing parentheses misses leftover openings. The stack must also be empty at the end.",
     "example": {
       "args": [
         "()()"
@@ -16718,7 +16644,85 @@
       "expected": true,
       "explanation": "Each opening parenthesis is closed before the next pair begins, and no unmatched parentheses remain."
     },
+    "comparison": "exact",
+    "mode": "break",
+    "buggyCode": "def solve(message):\n    stack = []\n    for char in message:\n        if char == \"(\":\n            stack.append(char)\n        elif not stack:\n            return False\n        else:\n            stack.pop()\n    return True\n",
+    "referenceCode": "def solve(message):\n    stack = []\n    for char in message:\n        if char == \"(\":\n            stack.append(char)\n        elif not stack:\n            return False\n        else:\n            stack.pop()\n    return len(stack) == 0\n",
     "testSuiteVersion": 2,
+    "entrypoint": "solve",
+    "tests": [
+      {
+        "args": [
+          "()()"
+        ],
+        "expected": true,
+        "category": "basic"
+      },
+      {
+        "args": [
+          "(())()"
+        ],
+        "expected": true,
+        "category": "basic"
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": true,
+        "category": "minimal"
+      },
+      {
+        "args": [
+          "("
+        ],
+        "expected": false,
+        "category": "minimal"
+      },
+      {
+        "args": [
+          ")("
+        ],
+        "expected": false,
+        "category": "boundary"
+      },
+      {
+        "args": [
+          "(()"
+        ],
+        "expected": false,
+        "category": "boundary"
+      },
+      {
+        "args": [
+          "(((())))"
+        ],
+        "expected": true,
+        "category": "duplicates-negatives"
+      },
+      {
+        "args": [
+          "(()())("
+        ],
+        "expected": false,
+        "category": "duplicates-negatives"
+      },
+      {
+        "args": [
+          "(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((())))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))"
+        ],
+        "expected": true,
+        "category": "performance"
+      },
+      {
+        "args": [
+          "()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()("
+        ],
+        "expected": false,
+        "category": "performance"
+      }
+    ],
+    "hint": "What if openings remain after the last character?",
     "hints": [
       {
         "title": "Nudge",
@@ -16733,21 +16737,35 @@
         "text": "Submit one unmatched opening parenthesis. The correct answer is false, but the flawed solution reaches its final return True.",
         "code": "[\"(\"]"
       }
-    ]
+    ],
+    "bugExplanation": "Checking only unexpected closing parentheses misses leftover openings. The stack must also be empty at the end."
   },
   {
     "id": "echo-distance",
     "title": "Echo distance",
     "pattern": "hash map",
     "difficulty": 2,
-    "mode": "repair",
     "description": "A sequence of integer radio IDs may contain echoes. Return the smallest distance between equal IDs, or -1 when every ID is unique.",
+    "example": {
+      "args": [
+        [
+          4,
+          8,
+          4,
+          4
+        ]
+      ],
+      "expected": 1,
+      "explanation": "ID 4 appears at positions 0, 2, and 3. The closest equal IDs are at positions 2 and 3, a distance of 1 apart."
+    },
+    "comparison": "exact",
+    "mode": "repair",
     "buggyCode": "def solve(ids):\n    last = {}\n    best = len(ids) + 1\n    for i, value in enumerate(ids):\n        last[value] = i\n        if value in last:\n            best = min(best, i - last[value])\n    return best if best <= len(ids) else -1\n",
     "referenceCode": "def solve(ids):\n    last = {}\n    best = len(ids) + 1\n    for i, value in enumerate(ids):\n        if value in last:\n            best = min(best, i - last[value])\n        last[value] = i\n    return best if best <= len(ids) else -1\n",
+    "testSuiteVersion": 2,
     "entrypoint": "solve",
     "tests": [
       {
-        "category": "basic",
         "args": [
           [
             1,
@@ -16756,10 +16774,10 @@
             3
           ]
         ],
-        "expected": 2
+        "expected": 2,
+        "category": "basic"
       },
       {
-        "category": "basic",
         "args": [
           [
             3,
@@ -16767,26 +16785,26 @@
             8
           ]
         ],
-        "expected": -1
+        "expected": -1,
+        "category": "basic"
       },
       {
-        "category": "minimal",
         "args": [
           []
         ],
-        "expected": -1
+        "expected": -1,
+        "category": "minimal"
       },
       {
-        "category": "minimal",
         "args": [
           [
             8
           ]
         ],
-        "expected": -1
+        "expected": -1,
+        "category": "minimal"
       },
       {
-        "category": "boundary",
         "args": [
           [
             1,
@@ -16795,20 +16813,20 @@
             1
           ]
         ],
-        "expected": 3
+        "expected": 3,
+        "category": "boundary"
       },
       {
-        "category": "boundary",
         "args": [
           [
             7,
             7
           ]
         ],
-        "expected": 1
+        "expected": 1,
+        "category": "boundary"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             4,
@@ -16817,10 +16835,10 @@
             4
           ]
         ],
-        "expected": 1
+        "expected": 1,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             -1,
@@ -16829,10 +16847,10 @@
             -1
           ]
         ],
-        "expected": 1
+        "expected": 1,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "performance",
         "args": [
           [
             0,
@@ -18837,10 +18855,10 @@
             1999
           ]
         ],
-        "expected": -1
+        "expected": -1,
+        "category": "performance"
       },
       {
-        "category": "performance",
         "args": [
           [
             0,
@@ -20846,24 +20864,11 @@
             0
           ]
         ],
-        "expected": 2000
+        "expected": 2000,
+        "category": "performance"
       }
     ],
     "hint": "Read the previous position before replacing it.",
-    "bugExplanation": "Updating the map before measuring the gap compares each position with itself, producing zero.",
-    "example": {
-      "args": [
-        [
-          4,
-          8,
-          4,
-          4
-        ]
-      ],
-      "expected": 1,
-      "explanation": "ID 4 appears at positions 0, 2, and 3. The closest equal IDs are at positions 2 and 3, a distance of 1 apart."
-    },
-    "testSuiteVersion": 2,
     "hints": [
       {
         "title": "Nudge",
@@ -20878,21 +20883,43 @@
         "text": "Move the map update below the gap calculation inside the loop. The loop body should be:",
         "code": "if value in last:\n    best = min(best, i - last[value])\nlast[value] = i"
       }
-    ]
+    ],
+    "bugExplanation": "Updating the map before measuring the gap compares each position with itself, producing zero."
   },
   {
     "id": "island-hops",
     "title": "Island hops",
     "pattern": "BFS/DFS",
     "difficulty": 2,
-    "mode": "repair",
     "description": "Islands are numbered 0 through len(links)-1. links[i] lists reachable neighbors. Return the fewest ferry hops from start to goal, or -1 if unreachable. Endpoints are valid island IDs.",
+    "example": {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        0,
+        2
+      ],
+      "expected": 2,
+      "explanation": "From island 0, take a ferry to island 1, then another to island 2. The shortest route uses 2 hops."
+    },
+    "comparison": "exact",
+    "mode": "repair",
     "buggyCode": "from collections import deque\n\ndef solve(links, start, goal):\n    queue = deque([(start, 1)])\n    seen = {start}\n    while queue:\n        island, hops = queue.popleft()\n        if island == goal:\n            return hops\n        for neighbor in links[island]:\n            if neighbor not in seen:\n                seen.add(neighbor)\n                queue.append((neighbor, hops + 1))\n    return -1\n",
     "referenceCode": "from collections import deque\n\ndef solve(links, start, goal):\n    queue = deque([(start, 0)])\n    seen = {start}\n    while queue:\n        island, hops = queue.popleft()\n        if island == goal:\n            return hops\n        for neighbor in links[island]:\n            if neighbor not in seen:\n                seen.add(neighbor)\n                queue.append((neighbor, hops + 1))\n    return -1\n",
+    "testSuiteVersion": 2,
     "entrypoint": "solve",
     "tests": [
       {
-        "category": "basic",
         "args": [
           [
             [
@@ -20909,10 +20936,10 @@
           0,
           2
         ],
-        "expected": 2
+        "expected": 2,
+        "category": "basic"
       },
       {
-        "category": "basic",
         "args": [
           [
             [
@@ -20930,10 +20957,10 @@
           0,
           3
         ],
-        "expected": 2
+        "expected": 2,
+        "category": "basic"
       },
       {
-        "category": "minimal",
         "args": [
           [
             []
@@ -20941,10 +20968,10 @@
           0,
           0
         ],
-        "expected": 0
+        "expected": 0,
+        "category": "minimal"
       },
       {
-        "category": "minimal",
         "args": [
           [
             [
@@ -20955,10 +20982,10 @@
           0,
           1
         ],
-        "expected": 1
+        "expected": 1,
+        "category": "minimal"
       },
       {
-        "category": "boundary",
         "args": [
           [
             [
@@ -20972,10 +20999,10 @@
           0,
           2
         ],
-        "expected": -1
+        "expected": -1,
+        "category": "boundary"
       },
       {
-        "category": "boundary",
         "args": [
           [
             [
@@ -20988,10 +21015,10 @@
           1,
           1
         ],
-        "expected": 0
+        "expected": 0,
+        "category": "boundary"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             [
@@ -21010,10 +21037,10 @@
           0,
           2
         ],
-        "expected": 2
+        "expected": 2,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             [
@@ -21027,10 +21054,10 @@
           0,
           1
         ],
-        "expected": 1
+        "expected": 1,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "performance",
         "args": [
           [
             [
@@ -27035,10 +27062,10 @@
           0,
           1999
         ],
-        "expected": 1999
+        "expected": 1999,
+        "category": "performance"
       },
       {
-        "category": "performance",
         "args": [
           [
             [
@@ -33043,32 +33070,11 @@
           1999,
           0
         ],
-        "expected": -1
+        "expected": -1,
+        "category": "performance"
       }
     ],
     "hint": "How many ferries have you taken while still on the starting island?",
-    "bugExplanation": "The starting island is zero hops away. Starting the counter at one shifts every reachable distance.",
-    "example": {
-      "args": [
-        [
-          [
-            1
-          ],
-          [
-            0,
-            2
-          ],
-          [
-            1
-          ]
-        ],
-        0,
-        2
-      ],
-      "expected": 2,
-      "explanation": "From island 0, take a ferry to island 1, then another to island 2. The shortest route uses 2 hops."
-    },
-    "testSuiteVersion": 2,
     "hints": [
       {
         "title": "Nudge",
@@ -33083,21 +33089,39 @@
         "text": "Start at zero hops and continue adding one only when traversing a ferry connection. Replace the queue initialization with:",
         "code": "queue = deque([(start, 0)])"
       }
-    ]
+    ],
+    "bugExplanation": "The starting island is zero hops away. Starting the counter at one shifts every reachable distance."
   },
   {
     "id": "studio-bookings",
     "title": "Studio bookings",
     "pattern": "intervals",
     "difficulty": 2,
-    "mode": "break",
     "description": "Studio bookings are half-open intervals [start, end): one may begin exactly when another ends. Given integer intervals with start < end, return whether any two overlap. Submit JSON arguments: [[[start,end], ...]].",
+    "example": {
+      "args": [
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "expected": true,
+      "explanation": "The booking from 2 to 3 takes place during the booking from 1 to 4, so the studio is double-booked."
+    },
+    "comparison": "exact",
+    "mode": "break",
     "buggyCode": "def solve(bookings):\n    ordered = sorted(bookings)\n    for i in range(1, len(ordered)):\n        if ordered[i][0] <= ordered[i - 1][1]:\n            return True\n    return False\n",
     "referenceCode": "def solve(bookings):\n    ordered = sorted(bookings)\n    for i in range(1, len(ordered)):\n        if ordered[i][0] < ordered[i - 1][1]:\n            return True\n    return False\n",
+    "testSuiteVersion": 2,
     "entrypoint": "solve",
     "tests": [
       {
-        "category": "basic",
         "args": [
           [
             [
@@ -33110,10 +33134,10 @@
             ]
           ]
         ],
-        "expected": true
+        "expected": true,
+        "category": "basic"
       },
       {
-        "category": "basic",
         "args": [
           [
             [
@@ -33126,17 +33150,17 @@
             ]
           ]
         ],
-        "expected": false
+        "expected": false,
+        "category": "basic"
       },
       {
-        "category": "minimal",
         "args": [
           []
         ],
-        "expected": false
+        "expected": false,
+        "category": "minimal"
       },
       {
-        "category": "minimal",
         "args": [
           [
             [
@@ -33145,10 +33169,10 @@
             ]
           ]
         ],
-        "expected": false
+        "expected": false,
+        "category": "minimal"
       },
       {
-        "category": "boundary",
         "args": [
           [
             [
@@ -33161,10 +33185,10 @@
             ]
           ]
         ],
-        "expected": false
+        "expected": false,
+        "category": "boundary"
       },
       {
-        "category": "boundary",
         "args": [
           [
             [
@@ -33181,10 +33205,10 @@
             ]
           ]
         ],
-        "expected": false
+        "expected": false,
+        "category": "boundary"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             [
@@ -33197,10 +33221,10 @@
             ]
           ]
         ],
-        "expected": true
+        "expected": true,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "duplicates-negatives",
         "args": [
           [
             [
@@ -33213,10 +33237,10 @@
             ]
           ]
         ],
-        "expected": true
+        "expected": true,
+        "category": "duplicates-negatives"
       },
       {
-        "category": "performance",
         "args": [
           [
             [
@@ -41221,10 +41245,10 @@
             ]
           ]
         ],
-        "expected": false
+        "expected": false,
+        "category": "performance"
       },
       {
-        "category": "performance",
         "args": [
           [
             [
@@ -49229,28 +49253,11 @@
             ]
           ]
         ],
-        "expected": false
+        "expected": false,
+        "category": "performance"
       }
     ],
     "hint": "Do bookings that only touch share any studio time?",
-    "bugExplanation": "The \u2264 comparison treats a shared endpoint as overlap. Half-open intervals require a strict comparison.",
-    "example": {
-      "args": [
-        [
-          [
-            1,
-            4
-          ],
-          [
-            2,
-            3
-          ]
-        ]
-      ],
-      "expected": true,
-      "explanation": "The booking from 2 to 3 takes place during the booking from 1 to 4, so the studio is double-booked."
-    },
-    "testSuiteVersion": 2,
     "hints": [
       {
         "title": "Nudge",
@@ -49265,6 +49272,7 @@
         "text": "These bookings only touch at time 3. The reference returns false, while the flawed comparison reports an overlap:",
         "code": "[[[1, 3], [3, 5]]]"
       }
-    ]
+    ],
+    "bugExplanation": "The ≤ comparison treats a shared endpoint as overlap. Half-open intervals require a strict comparison."
   }
 ]

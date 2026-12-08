@@ -12,6 +12,7 @@ import {
   type AttemptRecord,
 } from "../game/progress";
 import { AttemptHistory } from "./AttemptHistory";
+import { TestValue } from "./TestValue";
 import { Editor } from "./Editor";
 import { RepairMeter } from "./RepairMeter";
 import { SolveCelebration } from "./SolveCelebration";
@@ -37,6 +38,7 @@ export function PuzzlePage({
   session,
   onSession,
   onBack,
+  backLabel = "Back to arena",
   onSolved,
   onNext,
 }: {
@@ -46,6 +48,7 @@ export function PuzzlePage({
   session?: Session;
   onSession: (session: Session) => void;
   onBack: () => void;
+  backLabel?: string;
   onSolved: (attempts: number, hint: boolean, failedAttempts: number) => void;
   onNext: () => void;
 }) {
@@ -167,7 +170,12 @@ export function PuzzlePage({
           args: puzzle.tests[i].args,
           expected: puzzle.tests[i].expected,
           actual,
-          passed: repairPass(actual, puzzle.tests[i].expected),
+          passed: repairPass(
+            actual,
+            puzzle.tests[i].expected,
+            puzzle.comparison,
+            puzzle.tests[i].args,
+          ),
           category: puzzle.tests[i].category,
         }));
       }
@@ -182,6 +190,7 @@ export function PuzzlePage({
               ? summarizeCategories(
                   puzzle.tests,
                   display.map((result) => result.actual),
+                  puzzle.comparison,
                 )
               : undefined,
         },
@@ -237,7 +246,7 @@ export function PuzzlePage({
       )}
       <div className="puzzle-top">
         <button className="text-button" onClick={onBack}>
-          ← Back to arena
+          ← {backLabel}
         </button>
         <span className="eyebrow">
           {daily ? "DAILY CHALLENGE" : "PRACTICE ARENA"} / {puzzle.pattern}
@@ -252,6 +261,16 @@ export function PuzzlePage({
         </div>
         <h1>{puzzle.title}</h1>
         <p>{puzzle.description}</p>
+        {puzzle.sourceProblem && (
+          <a
+            className="source-problem-link"
+            href={puzzle.sourceProblem.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {puzzle.sourceProblem.title} · Original statement ↗
+          </a>
+        )}
         <div className="puzzle-example">
           <span className="eyebrow">EXAMPLE</span>
           <dl>
@@ -301,6 +320,7 @@ export function PuzzlePage({
         <div className="editor-with-meter">
           <Editor
             value={code}
+            showTools={puzzle.mode === "repair" && !solved}
             onChange={setCode}
             readOnly={puzzle.mode === "break" || busy || solved}
           />
@@ -365,7 +385,18 @@ export function PuzzlePage({
               Reset
             </button>
           </div>
-          <button className="primary" disabled={busy || solved} onClick={run}>
+          <button
+            className="primary"
+            disabled={busy || solved}
+            onClick={run}
+            aria-label={
+              solved
+                ? "Solved"
+                : puzzle.mode === "repair"
+                  ? "Run tests"
+                  : "Test input"
+            }
+          >
             {busy
               ? status === "loading"
                 ? "Loading Python…"
@@ -373,8 +404,8 @@ export function PuzzlePage({
               : solved
                 ? "✓ Solved"
                 : puzzle.mode === "repair"
-                  ? "Run tests →"
-                  : "Test input →"}
+                  ? "Run tests"
+                  : "Test input"}
           </button>
         </div>
       </section>
@@ -430,17 +461,13 @@ export function PuzzlePage({
                 {r.passed ? "✓" : "×"} Case {i + 1}{" "}
                 {r.category && `· ${CATEGORY_LABELS[r.category]}`}
               </strong>
-              <code>
-                Input:{" "}
-                {JSON.stringify(r.args).length > 350
-                  ? `${JSON.stringify(r.args).slice(0, 350)}… (large input)`
-                  : JSON.stringify(r.args)}
-              </code>
-              <code>Expected: {JSON.stringify(r.expected)}</code>
-              <code>
-                Actual:{" "}
-                {r.actual.ok ? JSON.stringify(r.actual.output) : r.actual.error}
-              </code>
+              <TestValue label="Input" value={r.args} />
+              <TestValue label="Expected" value={r.expected} />
+              {r.actual.ok ? (
+                <TestValue label="Actual" value={r.actual.output} />
+              ) : (
+                <code>Actual: {r.actual.error}</code>
+              )}
             </div>
           ))
         )}

@@ -1,6 +1,6 @@
 # Code Repair Arena
 
-A static Python debugging arcade. Fix an almost-correct solution in **Repair**, or submit a counterexample in **Break It**. Eight original puzzles cover sliding window, two pointers, binary search, prefix sums, stack, hash map, BFS, and intervals (5 Repair, 3 Break It).
+A static Python debugging arcade. Fix an almost-correct solution in **Repair**, or submit a counterexample in **Break It**. **118 playable puzzles**: 110 collection Repair challenges plus eight original arcade puzzles. The originals cover sliding window, two pointers, binary search, prefix sums, stack, hash map, BFS, and intervals (5 Repair, 3 Break It).
 
 ## Run locally
 
@@ -27,7 +27,7 @@ Run `npm run build` and publish the contents of `dist/` to a static host. No env
 ## How to play
 
 - Daily challenge: one puzzle chosen from the ordered puzzle list by the UTC calendar day. It changes at 00:00 UTC, for everyone at the same time.
-- Practice: select a puzzle under its pattern card. Practice results do not increase the daily streak.
+- Practice: select one of the eight original pattern cards, or play any of the 110 challenges in Study library. Practice results do not increase the daily streak.
 - Repair: edit the Python function, then run every supplied test. All must pass. The live side meter shows M1, M2, etc. as an estimate of line edits to one known passing solution; a move inserts, deletes, or replaces one nonblank, non-comment line. It is not a guarantee of the minimum distance to any valid fix. Alternate solutions may pass sooner. There is no edit limit, and passing tests overrides the estimate with Passed. M0 automatically checks all tests after a short editing pause. A successful check opens a congratulations dialog with confetti and a Next problem button. Next problem enters the next unfinished practice session, wrapping around the puzzle list; daily streaks only change for daily completions. Other valid solutions still work with the Run button.
 - Break It: the displayed Python is read-only. Enter an outer JSON array containing the function arguments. A valid reference result must differ from the flawed solution, or the flawed solution must throw or time out.
 - Score: `max(10, 100 − 10 × failed attempts − 20 × manual hint used)`. A successful attempt has no cost. Input validation and runtime download failures do not count as attempts. Reset restores code without clearing attempts or hint penalties.
@@ -84,13 +84,15 @@ Every puzzle must provide exactly three `hints`, each with a title and text; the
 
 ```text
 src/
-  puzzles/       JSON data, Zod schema, and schema tests
+  puzzles/       Original arcade + collection JSON, Zod schema, validation tests
+  catalog/       Official title/link/membership snapshot, search/filter logic
   runner/        CodeRunner contract, PyodideRunner, worker, Python harness
   game/          Daily selection, UTC streaks, scoring, persistence, judging
   components/    CodeMirror editor and puzzle flow
   App.tsx        Home/practice selection and progress coordination
 scripts/
   validate-puzzles.ts   Node + Pyodide executable puzzle validation
+  NodePyodideRunner.ts  Deadline-protected worker_threads validator runner
 ```
 
 The execution boundary is `CodeRunner.run({ code, entrypoint, cases, timeoutMs }): Promise<RunResult>`. The contract carries per-case `ok`, `output`, `error`, and `timedOut`; `ok` means execution succeeded, while the judge determines whether the game objective passed.
@@ -106,3 +108,28 @@ Unit tests cover deterministic daily rotation, UTC offsets and DST boundaries, s
 ## Scope and next steps
 
 The requested MVP is implemented without multiplayer, authentication, tracing, or complexity modes. Nothing in the execution path is mocked in the app. Deployment is a separate next step: publish `dist/` to your preferred static host, then share the URL with friends. The planned server sandbox is intentionally unimplemented.
+
+## iPhone and mobile Safari
+
+The phone layout uses 44px or larger main touch controls, 16px editor/input text, safe-area insets on all relevant screen edges, and a bottom navigation bar for Play and Study library. In a puzzle, Run/Hint/Reset are docked near the thumb. The move estimate becomes a compact strip above the editor, leaving the full phone width for code. The editing toolbar offers four-space indent, outdent, parentheses, brackets, colon, quotes, Undo, and Redo. Running code temporarily locks the existing editor without discarding its selection or undo history.
+
+The viewport meta tag enables `viewport-fit=cover` without disabling zoom. A `visualViewport` listener accounts for the software keyboard and viewport panning, moves the editing controls above its inset, and avoids mistaking pinch zoom or the address bar for a keyboard. Layouts also adapt to short landscape screens. These are Safari-targeted adaptations; a desktop viewport test does not reproduce an actual iPhone software keyboard.
+
+To test on a phone, run `npm run preview -- --port 5187` after building and open Vite's printed **Network** URL on a phone connected to the same Wi-Fi. `localhost` on the phone refers to the phone itself. Internet is needed for the first Pyodide download. Clipboard access on plain HTTP may be unavailable; the share string remains selectable. Deploy over HTTPS for normal clipboard support.
+
+## Playable Grind 75 and NeetCode Blind 75
+
+Open **Study library**, or navigate directly to `#library`. All **75 Grind 75 entries** and **75 Blind 75 entries** are playable, with their 40 shared entries deduplicated into **110 distinct Repair puzzles**. Each contains an original Python implementation, an intentional bug, ten categorized tests, an example with an explanation, and three hint tiers. Search, collection, and pattern filters combine and remain selected when returning from a puzzle. Completed challenges show their best score and a Review button. The daily rotation includes all 118 puzzles.
+
+“Neet 75” means the **Blind 75 on NeetCode**, rather than NeetCode 150. Official names appear as puzzle titles, with links to the original statements and available NeetCode walkthroughs. Descriptions, code, explanations, and hints here are original writing; full third-party statements and editorials are not copied. These are adapted debugging exercises, rather than replicas of the source site's submission interface.
+
+Inputs are JSON-compatible arguments to `solve(...)`, with the exact contract printed on each puzzle. Linked lists use value arrays; cyclic lists additionally take the tail's target index. Trees use compact level-order arrays with `null` for missing children. Graphs use labeled adjacency lists or vertex-count/edge-list arguments. Class-design exercises accept operation arrays and return one result per operation (`null` for updates); the running-median exercise returns a median after each inserted number. Tree codecs and string codecs test an encode/decode round trip. Necessary node classes and adapters are included in the editable Python source.
+
+`comparison` defaults to `exact`. Collection puzzles may use `unordered` (outer order ignored), `unordered-nested` (both levels ignored), or `adjacency` (neighbor order ignored, vertex order retained). Multiplicity is always preserved. Longest Palindromic Substring accepts any maximum-length palindrome occurring in the input; Alien Dictionary accepts any alphabet satisfying every ordering constraint and containing exactly the input letters. The same judge drives both individual results and category squares. The finite performance fixtures are bounded by the per-case deadline; they do not prove an asymptotic complexity bound.
+
+Membership and title/link metadata were verified on **2026-12-08** from these primary sources:
+
+- [Grind 75](https://www.techinterviewhandbook.org/grind75/) and the author's [published QuestionGroups metadata](https://github.com/yangshun/tech-interview-handbook/blob/main/apps/website/contents/_components/QuestionGroups.json).
+- [Blind 75 on NeetCode](https://neetcode.io/practice/practice/blind75) and NeetCode's [published problem-site metadata](https://github.com/neetcode-gh/leetcode/blob/main/.problemSiteData.json), filtered by `blind75`.
+
+The catalog, code, and test fixtures are bundled in the static app; browsing or playing does not require a source-site account. Node validation executes every reference and buggy program in a separate Pyodide worker with per-case deadlines, checks examples, catches every intended bug, verifies output/error handling, and exercises timeout termination and recovery. Unit tests additionally require one playable puzzle per catalog entry and check alternative valid outputs. When changing collection puzzles, edit `src/puzzles/collections.json`, preserve source IDs, and run all three verification commands above.
