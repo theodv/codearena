@@ -32170,7 +32170,7 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "def solve(values):\n    result = []\n    left, right = 0, len(values) - 1\n    while left < right:\n        result.extend((values[left], values[left]))\n        left += 1\n        right -= 1\n    if left == right:\n        result.extend((values[left], values[left]))\n    return result",
+    "buggyCode": "def solve(values):\n    result = []\n    left, right = 0, len(values) - 1\n    while left <= right:\n        result.append(values[left])\n        if left == right:\n            result.append(values[right])\n        left += 1\n        right -= 1\n    return result",
     "referenceCode": "def solve(values):\n    result = []\n    left, right = 0, len(values) - 1\n    while left <= right:\n        result.append(values[left])\n        if left != right:\n            result.append(values[right])\n        left += 1\n        right -= 1\n    return result",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
@@ -73620,8 +73620,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "def solve(nums):\n    previous = best = 0\n    for value in nums:\n        previous = best\n        best = max(best, previous + value)\n    return best\n",
-    "referenceCode": "def solve(nums):\n    previous = best = 0\n    for value in nums:\n        previous, best = (best, max(best, previous + value))\n    return best\n",
+    "buggyCode": "def solve(nums):\n    previous = best = 0\n    for value in nums:\n        previous, best = (best, max(best, best + value))\n    return best",
+    "referenceCode": "def solve(nums):\n    previous = best = 0\n    for value in nums:\n        previous, best = (best, max(best, previous + value))\n    return best",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -83187,8 +83187,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "def solve(nums):\n    current = nums[0]\n    best = 0\n    for value in nums[1:]:\n        current = max(value, current + value)\n        best = max(best, current)\n    return best\n",
-    "referenceCode": "def solve(nums):\n    best = current = nums[0]\n    for value in nums[1:]:\n        current = max(value, current + value)\n        best = max(best, current)\n    return best\n",
+    "buggyCode": "def solve(nums):\n    best = current = 0\n    for value in nums[1:]:\n        current = max(value, current + value)\n        best = max(best, current)\n    return best",
+    "referenceCode": "def solve(nums):\n    best = current = nums[0]\n    for value in nums[1:]:\n        current = max(value, current + value)\n        best = max(best, current)\n    return best",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -154468,8 +154468,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "def solve(nums):\n    low = mid = 0\n    high = len(nums) - 1\n    while mid <= high:\n        if nums[mid] == 0:\n            nums[low], nums[mid] = (nums[mid], nums[low])\n            low += 1\n            mid += 1\n        elif nums[mid] == 2:\n            nums[mid], nums[high] = (nums[high], nums[mid])\n            high -= 1\n            mid += 1\n        else:\n            mid += 1\n    return nums\n",
-    "referenceCode": "def solve(nums):\n    low = mid = 0\n    high = len(nums) - 1\n    while mid <= high:\n        if nums[mid] == 0:\n            nums[low], nums[mid] = (nums[mid], nums[low])\n            low += 1\n            mid += 1\n        elif nums[mid] == 2:\n            nums[mid], nums[high] = (nums[high], nums[mid])\n            high -= 1\n        else:\n            mid += 1\n    return nums\n",
+    "buggyCode": "def solve(nums):\n    low = mid = 0\n    high = len(nums) - 1\n    while mid <= high:\n        if nums[mid] == 1:\n            nums[low], nums[mid] = (nums[mid], nums[low])\n            low += 1\n            mid += 1\n        elif nums[mid] == 2:\n            nums[mid], nums[high] = (nums[high], nums[mid])\n            high -= 1\n        else:\n            mid += 1\n    return nums",
+    "referenceCode": "def solve(nums):\n    low = mid = 0\n    high = len(nums) - 1\n    while mid <= high:\n        if nums[mid] == 0:\n            nums[low], nums[mid] = (nums[mid], nums[low])\n            low += 1\n            mid += 1\n        elif nums[mid] == 2:\n            nums[mid], nums[high] = (nums[high], nums[mid])\n            high -= 1\n        else:\n            mid += 1\n    return nums",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -159355,8 +159355,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "def solve(nums):\n    result = []\n    path = []\n\n    def visit(start):\n        if path:\n            result.append(path[:])\n        for i in range(start, len(nums)):\n            path.append(nums[i])\n            visit(i + 1)\n            path.pop()\n    visit(0)\n    return result\n",
-    "referenceCode": "def solve(nums):\n    result = []\n    path = []\n\n    def visit(start):\n        result.append(path[:])\n        for i in range(start, len(nums)):\n            path.append(nums[i])\n            visit(i + 1)\n            path.pop()\n    visit(0)\n    return result\n",
+    "buggyCode": "def solve(nums):\n    result = []\n    path = []\n\n    def visit(start):\n        result.extend([path[:]] if path else [])\n        for i in range(start, len(nums)):\n            path.append(nums[i])\n            visit(i + 1)\n            path.pop()\n    visit(0)\n    return result",
+    "referenceCode": "def solve(nums):\n    result = []\n    path = []\n\n    def visit(start):\n        result.append(path[:])\n        for i in range(start, len(nums)):\n            path.append(nums[i])\n            visit(i + 1)\n            path.pop()\n    visit(0)\n    return result",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [

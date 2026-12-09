@@ -16760,8 +16760,8 @@
     },
     "comparison": "exact",
     "mode": "repair",
-    "buggyCode": "def solve(ids):\n    last = {}\n    best = len(ids) + 1\n    for i, value in enumerate(ids):\n        last[value] = i\n        if value in last:\n            best = min(best, i - last[value])\n    return best if best <= len(ids) else -1\n",
-    "referenceCode": "def solve(ids):\n    last = {}\n    best = len(ids) + 1\n    for i, value in enumerate(ids):\n        if value in last:\n            best = min(best, i - last[value])\n        last[value] = i\n    return best if best <= len(ids) else -1\n",
+    "buggyCode": "def solve(ids):\n    last = {}\n    best = len(ids) + 1\n    for i, value in enumerate(ids):\n        if value not in last:\n            best = min(best, i - last[value])\n        last[value] = i\n    return best if best <= len(ids) else -1",
+    "referenceCode": "def solve(ids):\n    last = {}\n    best = len(ids) + 1\n    for i, value in enumerate(ids):\n        if value in last:\n            best = min(best, i - last[value])\n        last[value] = i\n    return best if best <= len(ids) else -1",
     "testSuiteVersion": 2,
     "entrypoint": "solve",
     "tests": [
