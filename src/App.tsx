@@ -71,6 +71,13 @@ export default function App() {
   const current = selected
     ? puzzles.find((p) => p.id === selected.id)
     : undefined;
+  // Puzzle code is content, not user progress. Drop a session from an older
+  // puzzle revision so a locally cached solution cannot keep an obsolete M-count.
+  const savedSession = selected ? progress.sessions[key] : undefined;
+  const currentSession =
+    savedSession && current && savedSession.code === current.buggyCode
+      ? savedSession
+      : undefined;
   const open = (
     id: string,
     daily = false,
@@ -87,7 +94,9 @@ export default function App() {
       return { ...p, sessions: { ...p.sessions, [key]: session } };
     });
   const dailyDone = sessionIsSolved(
-    progress.sessions[`daily:${date}:${today.id}`],
+    progress.sessions[`daily:${date}:${today.id}`]?.code === today.buggyCode
+      ? progress.sessions[`daily:${date}:${today.id}`]
+      : undefined,
     today,
   );
   return (
@@ -148,7 +157,7 @@ export default function App() {
           puzzle={current}
           daily={selected.daily}
           date={selected.date}
-          session={progress.sessions[key]}
+          session={currentSession}
           onSession={updateSession}
           onBack={() => showSection(selected.origin)}
           backLabel={
