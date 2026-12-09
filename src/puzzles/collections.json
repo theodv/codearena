@@ -8132,7 +8132,7 @@
         8,
         6
       ],
-      "explanation": "At index 0, multiply 2 \u00d7 3 \u00d7 4 = 24. Repeat the exclusion for each remaining index."
+      "explanation": "At index 0, multiply 2 × 3 × 4 = 24. Repeat the exclusion for each remaining index."
     },
     "comparison": "exact",
     "sourceProblem": {
@@ -22606,11 +22606,11 @@
         "category": "performance"
       }
     ],
-    "hint": "Focus on whether the window\u2019s left edge may move backwards. Walk through the smallest valid example before changing the code.",
+    "hint": "Focus on whether the window’s left edge may move backwards. Walk through the smallest valid example before changing the code.",
     "hints": [
       {
         "title": "Nudge",
-        "text": "Focus on whether the window\u2019s left edge may move backwards. Walk through the smallest valid example before changing the code."
+        "text": "Focus on whether the window’s left edge may move backwards. Walk through the smallest valid example before changing the code."
       },
       {
         "title": "Direction",
@@ -22757,7 +22757,7 @@
     "title": "Minimum Window Substring",
     "pattern": "Sliding Window",
     "difficulty": 3,
-    "description": "Find the shortest section of one string that supplies every character required by another. solve(text, target) returns the shortest substring covering target\u2019s character counts, or an empty string if impossible. Tests have a unique shortest answer.",
+    "description": "Find the shortest section of one string that supplies every character required by another. solve(text, target) returns the shortest substring covering target’s character counts, or an empty string if impossible. Tests have a unique shortest answer.",
     "example": {
       "args": [
         "ADOBECODEBANC",
@@ -22871,15 +22871,15 @@
       },
       {
         "title": "Direction",
-        "text": "Only a positive outstanding count can satisfy a missing character; zero means that character\u2019s quota was already filled."
+        "text": "Only a positive outstanding count can satisfy a missing character; zero means that character’s quota was already filled."
       },
       {
         "title": "Concrete fix",
-        "text": "Restore this part of the implementation. Only a positive outstanding count can satisfy a missing character; zero means that character\u2019s quota was already filled.",
+        "text": "Restore this part of the implementation. Only a positive outstanding count can satisfy a missing character; zero means that character’s quota was already filled.",
         "code": "if need[char] > 0:"
       }
     ],
-    "bugExplanation": "Only a positive outstanding count can satisfy a missing character; zero means that character\u2019s quota was already filled."
+    "bugExplanation": "Only a positive outstanding count can satisfy a missing character; zero means that character’s quota was already filled."
   },
   {
     "id": "study-valid-parentheses",
@@ -25178,7 +25178,7 @@
         0
       ],
       "expected": 4,
-      "explanation": "The requested target occurs at the displayed zero-based index despite the array\u2019s wraparound."
+      "explanation": "The requested target occurs at the displayed zero-based index despite the array’s wraparound."
     },
     "comparison": "exact",
     "sourceProblem": {
@@ -27376,8 +27376,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values):\n    head = _list(values)\n    previous = None\n    while head:\n        following = head.next\n        head.next = previous\n        previous = head\n        head = following\n    return _list_values(head)\n",
-    "referenceCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values):\n    head = _list(values)\n    previous = None\n    while head:\n        following = head.next\n        head.next = previous\n        previous = head\n        head = following\n    return _list_values(previous)\n",
+    "buggyCode": "def solve(values):\n    return values[1:][::-1]",
+    "referenceCode": "def solve(values):\n    return values[::-1]",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -29564,8 +29564,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(a, b):\n    a, b = (_list(a), _list(b))\n    dummy = tail = ListNode(0)\n    while a and b:\n        if a.val <= b.val:\n            tail.next, a = (a, a.next)\n        else:\n            tail.next, b = (b, b.next)\n        tail = tail.next\n    tail.next = a\n    return _list_values(dummy.next)\n",
-    "referenceCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(a, b):\n    a, b = (_list(a), _list(b))\n    dummy = tail = ListNode(0)\n    while a and b:\n        if a.val <= b.val:\n            tail.next, a = (a, a.next)\n        else:\n            tail.next, b = (b, b.next)\n        tail = tail.next\n    tail.next = a or b\n    return _list_values(dummy.next)\n",
+    "buggyCode": "def solve(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            result.append(a[i])\n            i += 1\n        else:\n            result.append(b[j])\n            j += 1\n    result.extend(a[i:])\n    return result",
+    "referenceCode": "def solve(a, b):\n    result = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            result.append(a[i])\n            i += 1\n        else:\n            result.append(b[j])\n            j += 1\n    result.extend(a[i:])\n    result.extend(b[j:])\n    return result",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -32170,8 +32170,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values):\n    head = _list(values)\n    if not head:\n        return []\n    slow, fast = (head, head.next)\n    while fast and fast.next:\n        slow, fast = (slow.next, fast.next.next)\n    second = slow.next\n    slow.next = None\n    previous = None\n    while second:\n        following = second.next\n        second.next = previous\n        previous, second = (second, following)\n    first, second = (head, previous)\n    while second and second.next:\n        a, b = (first.next, second.next)\n        first.next = second\n        second.next = a\n        first, second = (a, b)\n    return _list_values(head)\n",
-    "referenceCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values):\n    head = _list(values)\n    if not head:\n        return []\n    slow, fast = (head, head.next)\n    while fast and fast.next:\n        slow, fast = (slow.next, fast.next.next)\n    second = slow.next\n    slow.next = None\n    previous = None\n    while second:\n        following = second.next\n        second.next = previous\n        previous, second = (second, following)\n    first, second = (head, previous)\n    while second:\n        a, b = (first.next, second.next)\n        first.next = second\n        second.next = a\n        first, second = (a, b)\n    return _list_values(head)\n",
+    "buggyCode": "def solve(values):\n    result = []\n    left, right = 0, len(values) - 1\n    while left < right:\n        result.extend((values[left], values[left]))\n        left += 1\n        right -= 1\n    if left == right:\n        result.extend((values[left], values[left]))\n    return result",
+    "referenceCode": "def solve(values):\n    result = []\n    left, right = 0, len(values) - 1\n    while left <= right:\n        result.append(values[left])\n        if left != right:\n            result.append(values[right])\n        left += 1\n        right -= 1\n    return result",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -33965,7 +33965,7 @@
         3,
         5
       ],
-      "explanation": "The second node from the end has value 4; deleting it preserves the other nodes\u2019 order."
+      "explanation": "The second node from the end has value 4; deleting it preserves the other nodes’ order."
     },
     "comparison": "exact",
     "sourceProblem": {
@@ -33977,8 +33977,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values, n):\n    dummy = ListNode(0, _list(values))\n    fast = slow = dummy\n    for _ in range(n - 1):\n        fast = fast.next\n    while fast.next:\n        fast, slow = (fast.next, slow.next)\n    slow.next = slow.next.next\n    return _list_values(dummy.next)\n",
-    "referenceCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values, n):\n    dummy = ListNode(0, _list(values))\n    fast = slow = dummy\n    for _ in range(n):\n        fast = fast.next\n    while fast.next:\n        fast, slow = (fast.next, slow.next)\n    slow.next = slow.next.next\n    return _list_values(dummy.next)\n",
+    "buggyCode": "def solve(values, n):\n    index = len(values) - n - 1\n    return values[:index] + values[index + 1:]",
+    "referenceCode": "def solve(values, n):\n    index = len(values) - n\n    return values[:index] + values[index + 1:]",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -36164,8 +36164,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values, pos):\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if nodes and pos >= 0:\n        nodes[-1].next = nodes[pos]\n    head = nodes[0] if nodes else None\n    if not head or not head.next:\n        return True\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = (slow.next, fast.next.next)\n        if slow is fast:\n            return True\n    return False\n",
-    "referenceCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values, pos):\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if nodes and pos >= 0:\n        nodes[-1].next = nodes[pos]\n    head = nodes[0] if nodes else None\n    if not head or not head.next:\n        return False\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = (slow.next, fast.next.next)\n        if slow is fast:\n            return True\n    return False\n",
+    "buggyCode": "def solve(values, pos):\n    return pos < len(values)",
+    "referenceCode": "def solve(values, pos):\n    return 0 <= pos < len(values)",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -37340,8 +37340,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "from heapq import heappush, heappop\n\nclass ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(lists):\n    heap = []\n    for i, values in enumerate(lists):\n        node = _list(values)\n        if node:\n            heappush(heap, (node.val, i, node))\n    dummy = tail = ListNode(0)\n    while heap:\n        value, i, node = heappop(heap)\n        tail.next = node\n        tail = node\n        if node.next and node.next.next:\n            heappush(heap, (node.next.val, i, node.next))\n    return _list_values(dummy.next)\n",
-    "referenceCode": "from heapq import heappush, heappop\n\nclass ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(lists):\n    heap = []\n    for i, values in enumerate(lists):\n        node = _list(values)\n        if node:\n            heappush(heap, (node.val, i, node))\n    dummy = tail = ListNode(0)\n    while heap:\n        value, i, node = heappop(heap)\n        tail.next = node\n        tail = node\n        if node.next:\n            heappush(heap, (node.next.val, i, node.next))\n    return _list_values(dummy.next)\n",
+    "buggyCode": "from heapq import heappush, heappop\n\ndef solve(lists):\n    heap = []\n    for row, values in enumerate(lists):\n        if values:\n            heappush(heap, (values[0], row, 0))\n    result = []\n    while heap:\n        value, row, index = heappop(heap)\n        result.append(value)\n        if index + 1 < len(lists[row]) - 1:\n            heappush(heap, (lists[row][index + 1], row, index + 1))\n    return result",
+    "referenceCode": "from heapq import heappush, heappop\n\ndef solve(lists):\n    heap = []\n    for row, values in enumerate(lists):\n        if values:\n            heappush(heap, (values[0], row, 0))\n    result = []\n    while heap:\n        value, row, index = heappop(heap)\n        result.append(value)\n        if index + 1 < len(lists[row]):\n            heappush(heap, (lists[row][index + 1], row, index + 1))\n    return result",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -39515,11 +39515,11 @@
         "category": "performance"
       }
     ],
-    "hint": "Focus on whether each list\u2019s final node reaches the heap. Walk through the smallest valid example before changing the code.",
+    "hint": "Focus on whether each list’s final node reaches the heap. Walk through the smallest valid example before changing the code.",
     "hints": [
       {
         "title": "Nudge",
-        "text": "Focus on whether each list\u2019s final node reaches the heap. Walk through the smallest valid example before changing the code."
+        "text": "Focus on whether each list’s final node reaches the heap. Walk through the smallest valid example before changing the code."
       },
       {
         "title": "Direction",
@@ -51332,7 +51332,7 @@
         true,
         true
       ],
-      "explanation": "Each dot matches exactly one letter. A search succeeds only when the whole pattern reaches a stored word\u2019s end."
+      "explanation": "Each dot matches exactly one letter. A search succeeds only when the whole pattern reaches a stored word’s end."
     },
     "comparison": "exact",
     "sourceProblem": {
@@ -101319,7 +101319,7 @@
         ]
       ],
       "expected": 2,
-      "explanation": "The answer is the greatest number of meetings active at once; a room can be reused at its meeting\u2019s end time."
+      "explanation": "The answer is the greatest number of meetings active at once; a room can be reused at its meeting’s end time."
     },
     "comparison": "exact",
     "sourceProblem": {
@@ -127042,7 +127042,7 @@
         ]
       ],
       "expected": 3,
-      "explanation": "The returned value appears in more than half of the array\u2019s positions."
+      "explanation": "The returned value appears in more than half of the array’s positions."
     },
     "comparison": "exact",
     "sourceProblem": {
@@ -130263,8 +130263,8 @@
       ]
     },
     "mode": "repair",
-    "buggyCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values):\n    slow = fast = _list(values)\n    while fast and fast.next and fast.next.next:\n        slow = slow.next\n        fast = fast.next.next\n    return _list_values(slow)\n",
-    "referenceCode": "class ListNode:\n\n    def __init__(self, val=0, next=None):\n        self.val, self.next = (val, next)\n\ndef _list(values):\n    dummy = tail = ListNode()\n    for value in values:\n        tail.next = ListNode(value)\n        tail = tail.next\n    return dummy.next\n\ndef _list_values(head):\n    result = []\n    while head:\n        if len(result) > 10000:\n            raise ValueError('Unexpected list cycle')\n        result.append(head.val)\n        head = head.next\n    return result\n\ndef solve(values):\n    slow = fast = _list(values)\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return _list_values(slow)\n",
+    "buggyCode": "def solve(values):\n    return values[len(values) // 2 + 1:]",
+    "referenceCode": "def solve(values):\n    return values[len(values) // 2:]",
     "testSuiteVersion": 1,
     "entrypoint": "solve",
     "tests": [
@@ -144601,7 +144601,7 @@
           1
         ]
       ],
-      "explanation": "Three distinct values have 3 \u00d7 2 \u00d7 1 = 6 orderings; each ordering uses every value exactly once."
+      "explanation": "Three distinct values have 3 × 2 × 1 = 6 orderings; each ordering uses every value exactly once."
     },
     "comparison": "unordered",
     "sourceProblem": {
@@ -162560,7 +162560,7 @@
     "title": "Letter Combinations of a Phone Number",
     "pattern": "Backtracking",
     "difficulty": 2,
-    "description": "Generate the letter strings represented by the keys of a telephone digit sequence. solve(digits) returns all letter combinations on a standard phone keypad for digits 2\u20139, in any order. Empty input returns [].",
+    "description": "Generate the letter strings represented by the keys of a telephone digit sequence. solve(digits) returns all letter combinations on a standard phone keypad for digits 2–9, in any order. Empty input returns [].",
     "example": {
       "args": [
         "23"
@@ -178148,7 +178148,7 @@
         ]
       ],
       "expected": 5,
-      "explanation": "A shortest chain is hit \u2192 hot \u2192 dot \u2192 dog \u2192 cog, which contains five words."
+      "explanation": "A shortest chain is hit → hot → dot → dog → cog, which contains five words."
     },
     "comparison": "exact",
     "sourceProblem": {
