@@ -33,7 +33,7 @@ npm run build             # TypeScript check and production build
 
 The app is a static Vite site. Build it with `npm run build` and publish `dist/` to a static host. No environment variables or SPA rewrite rules are needed. The app uses hash-based navigation and relative asset paths.
 
-For AWS Amplify Hosting, connect this GitHub repository and the `main` branch. Use `npm ci` as the install command, `npm run build` as the build command, and `dist` as the output directory. Amplify redeploys when changes are pushed to the connected branch. Review AWS hosting limits and pricing before publishing.
+For AWS Amplify Hosting, connect this GitHub repository and the `main` branch. The included `amplify.yml` configures `npm ci`, `npm run build`, and `dist` as the output directory. Amplify redeploys when changes are pushed to the connected branch. Review AWS hosting limits and pricing before publishing.
 
 After deployment, open the HTTPS site and run a puzzle to confirm the Pyodide download and Web Worker execution. The first run requires network access to jsDelivr.
 
