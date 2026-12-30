@@ -1,14 +1,37 @@
 # Code Repair Arena
 
-Code Repair Arena is a browser-based Python debugging game for practicing data structures and algorithms. Repair challenges start with a nearly correct solution and a small, intentional mistake. In Break It, find an input that exposes a flaw in the displayed solution.
+**Live app:** [codearena-amplify.amplify.app](https://codearena-amplify.amplify.app/)
 
-The app includes a daily challenge, practice library, streaks, score tracking, hints, and a CodeMirror editor. Python runs in Pyodide inside a Web Worker. Progress is stored in the browser; there is no account or backend.
+**Source:** [github.com/theodv/codearena](https://github.com/theodv/codearena)
 
-## Challenges
+Code Repair Arena is a browser-based DSA practice game built around debugging. Players repair nearly correct Python solutions or find an input that exposes a flaw. The app combines a daily challenge, practice sets, categorized test results, progressive hints, scoring, and streak tracking.
 
-There are 118 playable puzzles: eight original arcade challenges and 110 distinct challenges adapted from Grind 75 and NeetCode's Blind 75. The study lists share 40 problems. Each puzzle has categorized tests, an example, three hint levels, and an intentional bug designed to be a small repair.
+## Project highlights
 
-Descriptions, code, hints, and explanations are written for this project. Puzzle titles link to the original problem pages; full third-party problem statements and editorials are not included.
+- 118 playable puzzles across common data-structure and algorithm patterns, including eight original arcade puzzles.
+- Two challenge types: repair a solution that fails tests, or break a flawed solution with a counterexample.
+- Five test categories help players see whether a fix handles basic, minimal, edge, unusual, and performance cases.
+- A deterministic daily puzzle and progress tracking stored locally in the browser.
+- Python execution through Pyodide in a Web Worker, keeping code runs off the UI thread.
+- Zod puzzle schemas and a Node + Pyodide validator that checks references and confirms each intended bug is detectable.
+
+The challenge collection includes adaptations of Grind 75 and NeetCode's Blind 75. Puzzle descriptions, buggy code, hints, and explanations are written for this project; titles link to the original problem pages.
+
+## Built with
+
+React, TypeScript, Vite, Tailwind CSS, CodeMirror 6, Pyodide, Web Workers, Zod, and Vitest.
+
+## Architecture
+
+- `src/puzzles/` stores puzzle data and Zod schemas.
+- `src/game/` contains judging, daily selection, streaks, scoring, and local persistence.
+- `src/components/` contains the interface and CodeMirror editor.
+- `src/runner/` defines the `CodeRunner` interface and the browser Pyodide worker.
+- `scripts/` validates the puzzle set with Node and Pyodide.
+
+The runner accepts Python source, an entrypoint, argument cases, and a timeout, then returns a result for each case. Pyodide loads once in a worker; a timed-out worker is terminated and recreated. The interface can later be backed by a server-side runner without changing the game’s judging contract.
+
+This is a client-side learning app, not a secure execution sandbox. Puzzle code and tests are shipped to the browser, and progress is stored in `localStorage` for the current browser and origin.
 
 ## Run locally
 
@@ -19,44 +42,20 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The first code run downloads Pyodide 0.27.7 from jsDelivr, so an internet connection is required. Later runs reuse the loaded runtime.
+The first Python run downloads Pyodide 0.27.7 from jsDelivr, so an internet connection is needed.
 
 ## Checks
 
 ```sh
 npm test                  # Unit tests
-npm run validate-puzzles  # Run every puzzle with Node and Pyodide
+npm run validate-puzzles  # Validate references and intended bugs
 npm run build             # TypeScript check and production build
 ```
 
-## Deploy
+## Deployment
 
-The app is a static Vite site. Build it with `npm run build` and publish `dist/` to a static host. No environment variables or SPA rewrite rules are needed. The app uses hash-based navigation and relative asset paths.
-
-For AWS Amplify Hosting, connect this GitHub repository and the `main` branch. The included `amplify.yml` configures `npm ci`, `npm run build`, and `dist` as the output directory. Amplify redeploys when changes are pushed to the connected branch. Review AWS hosting limits and pricing before publishing.
-
-After deployment, open the HTTPS site and run a puzzle to confirm the Pyodide download and Web Worker execution. The first run requires network access to jsDelivr.
-
-## Architecture
-
-- `src/puzzles/` contains the puzzle JSON and Zod schemas.
-- `src/game/` contains judging, daily selection, streaks, scoring, and local persistence.
-- `src/components/` contains the React interface and CodeMirror editor.
-- `src/runner/` defines the `CodeRunner` interface and the browser Pyodide worker.
-- `scripts/` contains the Node + Pyodide puzzle validator.
-
-The runner accepts Python source, an entrypoint, argument cases, and a timeout. It returns one result per case, including output, errors, and timeout status. The browser runner loads Pyodide once, runs cases sequentially in a worker, and recreates the worker after a timeout. A server-side runner could implement the same interface in a future version.
-
-The Web Worker keeps Python execution off the UI thread; it is not a security sandbox for hostile code. Puzzle code, tests, and local scores are available to the browser.
+The app is a static Vite site. `npm run build` writes the deployable site to `dist/`. The production app is hosted on AWS Amplify at the live link above. `amplify.yml` defines the install command, build command, and output directory. The current Amplify deployment was uploaded manually; it is not connected to automatic GitHub deployments.
 
 ## Add a puzzle
 
-Add an entry to `src/puzzles/puzzles.json` using the schema in `src/puzzles/schema.ts`. Include a valid reference solution, a buggy solution with a one- or two-line mistake, tests for all five categories, an example, three hint levels, and a post-solve explanation. Keep IDs unique. Changing the puzzle list or its order changes the deterministic daily rotation.
-
-Run `npm run validate-puzzles`, `npm test`, and `npm run build` before committing. The validator checks that each reference passes and each intended bug is caught.
-
-## Progress and execution
-
-Progress, code drafts, scores, hints, and streaks are saved in `localStorage` for the current browser and origin. They do not sync across devices. Clearing site data removes that progress.
-
-Python output is capped at 10,000 characters, error messages at 1,000 characters, and each case has a two-second default timeout. Execution errors are returned to the interface without crashing the app.
+Add a unique entry to `src/puzzles/puzzles.json` that matches `src/puzzles/schema.ts`. Include a reference solution, a buggy solution with a small intentional mistake, tests for all five categories, an example, three hint levels, and a post-solve explanation. Run the checks above before committing. Puzzle order affects the deterministic daily rotation.
